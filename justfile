@@ -129,8 +129,8 @@ cpp-format-check:
 
 # Generate C++ API documentation (Doxygen + Sphinx/Breathe)
 cpp-docs:
-    cd {{cpp_dir}} && doxygen docs_src/Doxyfile
-    cd {{cpp_dir}} && "{{venv_bin}}/sphinx-build" -b html docs_src docs/sphinx
+    cd {{cpp_dir}} && doxygen docs/Doxyfile
+    cd {{cpp_dir}} && "{{venv_bin}}/sphinx-build" -b html docs docs/sphinx
 
 # Generate Python documentation (Sphinx)
 py-docs:
