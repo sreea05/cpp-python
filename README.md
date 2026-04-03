@@ -35,7 +35,7 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
 │   ├── CMakeLists.txt          # Root — project settings, vcpkg toolchain, subdirectories
 │   ├── CMakePresets.json       # Presets: release and debug (with coverage)
 │   ├── vcpkg.json              # C++ dependencies: gtest
-│   ├── docs_src/               # Docs config: Doxygen + Sphinx/Breathe source
+│   ├── docs/               # Docs config: Doxygen + Sphinx/Breathe source
 │   │   ├── Doxyfile            # Doxygen configuration for C++ API docs
 │   │   ├── conf.py
 │   │   ├── index.rst
@@ -310,7 +310,7 @@ To rename `core_lib` / `_core` to your own project name (e.g. `my_lib` / `_my_li
 | `cpp/lib/CMakeLists.txt` | `add_library(core_lib ...)` and all `core_lib` target references |
 | `cpp/lib/inc/core_lib/core_lib.hpp` | Rename directory and file to `my_lib/my_lib.hpp`; update `namespace core_lib` → `namespace my_lib` |
 | `cpp/lib/src/core_lib.cpp` | Rename file to `my_lib.cpp`; update `#include` and `namespace` |
-| `cpp/docs_src/Doxyfile` | Update `PROJECT_NAME` to `"my_lib"` |
+| `cpp/docs/Doxyfile` | Update `PROJECT_NAME` to `"my_lib"` |
 
 ### C++ bindings
 
