@@ -6,17 +6,10 @@ namespace py = pybind11;
 
 PYBIND11_MODULE(_core, m)
 {
-    m.doc() = "C++ core library extension exposed via pybind11";
-
-    m.def("add", &core_lib::add, py::arg("a"), py::arg("b"), "Return the sum of a and b.");
-    m.def("subtract", &core_lib::subtract, py::arg("a"), py::arg("b"), "Return the difference of a and b.");
-    m.def("multiply", &core_lib::multiply, py::arg("a"), py::arg("b"), "Return the product of a and b.");
-    m.def(
-        "divide",
-        &core_lib::divide,
-        py::arg("a"),
-        py::arg("b"),
-        "Return the quotient of a divided by b. "
-        "Raises ValueError (from C++ std::invalid_argument) if b is exactly zero."
-    );
+    m.doc() = "Test";
+    py::module math = m.def_submodule("math", "math module");
+    math.def("add", &core_lib::add);
+    math.def("subtract", &core_lib::subtract);
+    math.def("multiply", &core_lib::multiply);
+    math.def("divide", &core_lib::divide);
 }

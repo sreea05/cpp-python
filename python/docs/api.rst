@@ -6,10 +6,10 @@ API Reference
 Arithmetic functions
 --------------------
 
-.. autofunction:: core_lib.add
+.. autofunction:: core_lib.math.add
 
-.. autofunction:: core_lib.subtract
+.. autofunction:: core_lib.math.subtract
 
-.. autofunction:: core_lib.multiply
+.. autofunction:: core_lib.math.multiply
 
-.. autofunction:: core_lib.divide
+.. autofunction:: core_lib.math.divide
