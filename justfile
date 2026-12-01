@@ -94,6 +94,20 @@ cpp-format-check:
     "{{ venv_bin }}/clang-format" --dry-run --Werror -style=file:{{ cpp_dir }}/.clang-format \
         $(git ls-files '{{ cpp_dir }}/*.cpp' '{{ cpp_dir }}/*.hpp')
 
+# Check the committed type stubs match the bindings
+py-stubs-check: (cpp-build "release")
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # Every C++ build regenerates the stubs, so they are out of date exactly
+    # when the build left them different from git.
+    changes=$(git status --porcelain -- {{ py_dir }}/src/core_lib/_core)
+    if [[ -n "$changes" ]]; then
+        echo "$changes"
+        git diff -- {{ py_dir }}/src/core_lib/_core
+        echo "Stubs are out of date: the build regenerated them; commit the changes above"
+        exit 1
+    fi
+
 # Check the C++ code (clang-tidy)
 cpp-tidy: (cpp-build "release")
     cd {{ cpp_dir }} && "{{ venv_bin }}/clang-tidy" -p build/release --quiet $(git ls-files '*.cpp' ':!:test_package/*')

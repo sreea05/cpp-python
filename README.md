@@ -207,7 +207,7 @@ just cpp-format-check    # check formatting (CI)
 just py-type-check        # strict type-checking on src/ and tests/
 ```
 
-Mypy is configured in `python/mypy.ini` with `strict = True`. The `core_lib._core` C extension module is excluded from import checks since it is generated at build time.
+Mypy is configured in `python/mypy.ini` with `strict = True`. It checks calls into the compiled `core_lib._core` module against its type stubs, `python/src/core_lib/_core/*.pyi`, which every C++ build regenerates with pybind11-stubgen. Commit them when they change; `just py-stubs-check` fails if they are out of date.
 
 ### Pre-commit hook
 
