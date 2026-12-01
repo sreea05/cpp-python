@@ -16,6 +16,7 @@ default:
 install:
     cd {{ py_dir }} && uv sync --locked
     cd {{ cpp_dir }} && "${VCPKG_ROOT:?set VCPKG_ROOT to your vcpkg directory (see README)}/vcpkg" install --x-feature=tests
+    uv run --project {{ py_dir }} pre-commit install
 
 # ── Build and test ────────────────────────────────────────────────────────────
 

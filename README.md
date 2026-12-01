@@ -44,8 +44,7 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
 <your-project>/
 ├── justfile                    # Task runner — `just <recipe>` for all commands
 ├── README.md
-├── hooks/
-│   └── pre-commit              # Git pre-commit hook (format + lint checks)
+├── .pre-commit-config.yaml     # Git pre-commit hooks (format + lint checks)
 │
 ├── cpp/                        # Standalone C++ project
 │   ├── CMakeLists.txt          # Root — project settings, vcpkg toolchain, subdirectories
@@ -213,11 +212,7 @@ Mypy is configured in `python/mypy.ini` with `strict = True`. It checks calls in
 
 ### Pre-commit hook
 
-A `hooks/pre-commit` script runs `py-format-check`, `py-lint-check`, and `cpp-format-check`. To enable it:
-
-```bash
-ln -sf ../../hooks/pre-commit .git/hooks/pre-commit
-```
+`just install` installs a git pre-commit hook ([pre-commit](https://pre-commit.com), configured in `.pre-commit-config.yaml`). On each commit it runs `cpp-format-check`, `py-format-check` and `py-lint-check` when C++ or Python files changed.
 
 ## Documentation
 
@@ -281,7 +276,7 @@ scale_matrix(np.array([[1.0, 2.0], [3.0, 4.0]]), 2.0)   # array([[2., 4.], [6., 
 
 | Recipe | Description |
 |--------|-------------|
-| `just install` | Install Python venv (uv) and C++ packages (vcpkg) |
+| `just install` | Install Python venv (uv), C++ packages (vcpkg) and the pre-commit hook |
 | `just cpp-build [preset]` | Build library + bindings, copy extension to python/ (preset: `release` (default) or `debug`, with coverage) |
 | `just cpp-test [preset] [unit\|integration]` | Build and run the C++ tests through CTest (all of them by default) |
 | `just cpp-test-coverage` | Run all C++ tests with debug build, produce gcovr report |
