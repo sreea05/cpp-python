@@ -16,7 +16,7 @@ TEST(CoreLibIntegration, ChainedArithmetic)
 
 TEST(CoreLibIntegration, DivideByZeroInChain)
 {
-    double result = core::subtract(5.0, 5.0); // produces 0.0
+    const double result = core::subtract(5.0, 5.0); // produces 0.0
     EXPECT_THROW(core::divide(10.0, result), std::invalid_argument);
 }
 

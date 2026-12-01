@@ -94,6 +94,10 @@ cpp-format-check:
     "{{ venv_bin }}/clang-format" --dry-run --Werror -style=file:{{ cpp_dir }}/.clang-format \
         $(git ls-files '{{ cpp_dir }}/*.cpp' '{{ cpp_dir }}/*.hpp')
 
+# Check the C++ code (clang-tidy)
+cpp-tidy: (cpp-build "release")
+    cd {{ cpp_dir }} && "{{ venv_bin }}/clang-tidy" -p build/release --quiet $(git ls-files '*.cpp' ':!:test_package/*')
+
 # ── Documentation ────────────────────────────────────────────────────────────
 
 # Generate C++ API documentation (Doxygen + Sphinx/Breathe)

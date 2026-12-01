@@ -16,6 +16,7 @@ dependencies = []
 dev = [
     "breathe==4.36.0",
     "clang-format==22.1.1",
+    "clang-tidy==22.1.8",
     "cmake==4.2.3",
     "gcovr==8.6",
     "mypy==1.19.1",
