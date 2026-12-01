@@ -22,6 +22,7 @@ dev = [
     "pytest==9.0.2",
     "pytest-cov==6.2.1",
     "ruff==0.15.7",
+    "scikit-build-core==1.1.2",
     "sphinx==9.1.0",
     "sphinx-autodoc-typehints==3.9.11",
 ]
@@ -36,6 +37,9 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.scikit-build]
+# Use the behaviour of the scikit-build-core version in [build-system], even
+# when a newer one is installed.
+minimum-version = "build-system.requires"
 cmake.build-type = "Release"
 cmake.source-dir = "../cpp"
 cmake.define.BUILD_TESTING = "OFF"
@@ -47,5 +51,5 @@ build-dir = "build/release"
 wheel.packages = []
 
 [build-system]
-requires = ["scikit-build-core>=0.12", "pybind11>=3"]
+requires = ["scikit-build-core>=1.1", "pybind11>=3"]
 build-backend = "scikit_build_core.build"

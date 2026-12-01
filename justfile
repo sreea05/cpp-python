@@ -89,9 +89,11 @@ py-test-coverage: cpp-build-release
 
 # ── Python package ───────────────────────────────────────────────────────────
 
-# Build a distributable Python wheel
+# Build a Python wheel. --no-build-isolation builds with python/.venv, so uv.lock
+# pins the build tools, as it does for the tests.
 py-build-pkg:
-    cd {{ py_dir }} && uv build --wheel
+    rm -rf {{ py_dir }}/dist
+    cd {{ py_dir }} && uv build --wheel --no-build-isolation --python .venv/bin/python
 
 # ── Lint / Format ─────────────────────────────────────────────────────────────
 
