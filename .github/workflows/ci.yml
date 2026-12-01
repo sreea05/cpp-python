@@ -31,6 +31,9 @@ jobs:
       - name: C++ format check
         run: just cpp-format-check
 
+      - name: C++ static analysis (clang-tidy)
+        run: just cpp-tidy
+
       - name: Python format check
         run: just py-format-check
 
