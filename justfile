@@ -33,6 +33,10 @@ cpp-test preset="release" kind="": (cpp-build preset)
 
 # Run the C++ tests (debug) with a coverage report (coverage must be 100%)
 cpp-test-coverage: (cpp-test "debug")
+    # Delete the objects and coverage notes of deleted sources, which gcovr
+    # would otherwise report as uncovered.
+    "{{ venv_bin }}/ninja" -C {{ cpp_dir }}/build/debug -t cleandead >/dev/null
+    find {{ cpp_dir }}/build/debug -name '*.gcno' | while read -r f; do [[ -f "${f%.gcno}.o" ]] || rm -f "$f"; done
     rm -rf {{ cpp_dir }}/coverage/html && mkdir -p {{ cpp_dir }}/coverage/html
     cd {{ cpp_dir }} && "{{ venv_bin }}/gcovr" --config gcovr/gcovr.cfg --root . --filter 'lib/src/' --filter 'lib/inc/' \
         --exclude-unreachable-branches --exclude-throw-branches --decisions \
