@@ -19,12 +19,12 @@ install:
 
 # ── Build and test ────────────────────────────────────────────────────────────
 
-# Build the C++ library, tests and Python extension (preset: release or debug)
+# Build the C++ library, tests and Python extension (preset: release, debug, asan or tsan)
 cpp-build preset="release":
     cd {{ cpp_dir }} && "{{ cmake_exe }}" --preset {{ preset }}
     cd {{ cpp_dir }} && "{{ cmake_exe }}" --build --preset {{ preset }}
 
-# Build and run the C++ tests (preset: release or debug; kind: unit or integration)
+# Build and run the C++ tests (preset: release, debug, asan or tsan; kind: unit or integration)
 cpp-test preset="release" kind="": (cpp-build preset)
     # Start the coverage counts (debug build only) from zero.
     cd {{ cpp_dir }} && find build/{{ preset }} -name '*.gcda' -delete
