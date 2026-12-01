@@ -5,53 +5,187 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-jobs:
-  ci:
-    runs-on: ubuntu-latest
+# A new push to a pull request cancels its older run; runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Every job runs `just` recipes, so CI runs the same commands as a developer.
+# Steps marked `if: ${{ !cancelled() && steps.setup.outcome == 'success' }}`
+# run even when an earlier check failed, so one job reports every failure.
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - id: setup
+        uses: ./.github/actions/setup
 
-      - uses: ./.github/actions/setup
-
-      - name: C++ format check
+      - name: Check the C++ formatting
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: just cpp-format-check
-
-      - name: C++ static analysis (clang-tidy)
+      - name: Check the C++ code (clang-tidy)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: just cpp-tidy
-
-      - name: Python format check
+      - name: Check the Python formatting
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: just py-format-check
-
-      - name: Python lint check
+      - name: Check the Python code (ruff)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: just py-lint-check
-
-      - name: Type stubs up-to-date check
+      - name: Check the Python types (mypy)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: just py-type-check
+      - name: Check the type stubs are up to date
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: just py-stubs-check
-
-      - name: uv lockfile check
+      - name: Check the uv lockfile is up to date
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: just py-lock-check
 
-      - name: Python type check
-        run: just py-type-check
+  # The C++ library with each compiler: release tests, debug tests (with the
+  # coverage report on GCC), and the package zip. No Python tests.
+  cpp:
+    name: C++ (${{ matrix.compiler }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: GCC
+            cc: gcc
+            cxx: g++
+            coverage: true
+          - compiler: Clang
+            cc: clang
+            cxx: clang++
+            coverage: false
+    env:
+      CC: ${{ matrix.cc }}
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
 
-      - name: C++ build (debug)
-        run: just cpp-build debug
-
-      - name: C++ build (release)
-        run: just cpp-build
-
-      - name: C++ tests with coverage (debug)
+      - name: Run the tests (release)
+        run: just cpp-test
+      - name: Run the tests (debug) with a coverage report
+        if: matrix.coverage
         run: just cpp-test-coverage
-
-      - name: C++ package zip works in another project
+      - name: Run the tests (debug)
+        if: ${{ !matrix.coverage }}
+        run: just cpp-test debug
+      - name: Check the package zip works in another project
         run: just cpp-package
 
-      - name: Python tests with coverage
+      - name: Attach the reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-cpp-${{ matrix.cc }}
+          path: |
+            cpp/build/*/test-results/
+            cpp/coverage/html/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  sanitizers:
+    name: C++ sanitizers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: setup
+        uses: ./.github/actions/setup
+
+      # The runner's kernel uses more address randomisation than TSan supports.
+      - name: Reduce address randomisation for ThreadSanitizer
+        run: sudo sysctl vm.mmap_rnd_bits=28
+
+      - name: Run the tests under AddressSanitizer and UndefinedBehaviorSanitizer
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: just cpp-test asan
+      - name: Run the tests under ThreadSanitizer
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: just cpp-test tsan
+
+      - name: Attach the reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-cpp-sanitizers
+          path: cpp/build/*/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Each supported Python version: the bindings (from the C++ release build),
+  # the tests with the coverage report, and the wheel.
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Run the tests with a coverage report
         run: just py-test-coverage
+      - name: Build the wheel
+        run: just py-package
+
+      - name: Attach the reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-python-${{ matrix.python }}
+          path: |
+            python/test-results/
+            python/coverage/html/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  docs:
+    name: Docs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: setup
+        uses: ./.github/actions/setup
+
+      - name: Install Doxygen and Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends doxygen graphviz
+
+      # Both builds fail on warnings.
+      - name: Build the C++ API docs (Doxygen)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: just cpp-docs
+      - name: Build the Python API docs (Sphinx)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: just py-docs
