@@ -325,7 +325,7 @@ To rename `core_lib` / `_core` to your own project name (e.g. `my_lib` / `_my_li
 |------|----------------|
 | `cpp/CMakeLists.txt` | `project(core_lib CXX)` → `project(my_lib CXX)` |
 | `cpp/lib/CMakeLists.txt` | `add_library(core_lib ...)` and all `core_lib` target references |
-| `cpp/lib/inc/core_lib/core_lib.hpp` | Rename directory and file to `my_lib/my_lib.hpp`; update `namespace core_lib` → `namespace my_lib` |
+| `cpp/lib/inc/core_lib/core_lib.hpp` | Rename directory and file to `my_lib/my_lib.hpp`; update `namespace core` → your namespace |
 | `cpp/lib/src/core_lib.cpp` | Rename file to `my_lib.cpp`; update `#include` and `namespace` |
 | `cpp/docs/Doxyfile` | Update `PROJECT_NAME` to `"my_lib"` |
 
@@ -334,7 +334,7 @@ To rename `core_lib` / `_core` to your own project name (e.g. `my_lib` / `_my_li
 | File | What to change |
 |------|----------------|
 | `cpp/bindings/CMakeLists.txt` | `target_link_libraries(_core PRIVATE core_lib)` → `my_lib`; update `_py_pkg_dir` path and `install(TARGETS _core DESTINATION ...)` |
-| `cpp/bindings/bindings.cpp` | `#include "core_lib/core_lib.hpp"` → `"my_lib/my_lib.hpp"`; update `core_lib::` namespace references |
+| `cpp/bindings/bindings.cpp` | `#include "core_lib/core_lib.hpp"` → `"my_lib/my_lib.hpp"`; update `core::` namespace references |
 
 > **Tip**: If you also want to rename the pybind11 module from `_core` to e.g. `_my_lib`, update `PYBIND11_MODULE(_core, m)` in `bindings.cpp`, `pybind11_add_module(_core ...)` in `cpp/bindings/CMakeLists.txt`, and the import in `python/src/<pkg>/__init__.py`.
 

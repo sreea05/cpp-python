@@ -8,8 +8,8 @@ PYBIND11_MODULE(_core, m)
 {
     m.doc() = "Test";
     py::module math = m.def_submodule("math", "math module");
-    math.def("add", &core_lib::add);
-    math.def("subtract", &core_lib::subtract);
-    math.def("multiply", &core_lib::multiply);
-    math.def("divide", &core_lib::divide);
+    math.def("add", &core::add);
+    math.def("subtract", &core::subtract);
+    math.def("multiply", &core::multiply);
+    math.def("divide", &core::divide);
 }

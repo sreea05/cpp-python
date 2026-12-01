@@ -1,8 +1,8 @@
 API Reference
 =============
 
-core_lib namespace
-------------------
+core namespace
+--------------
 
-.. doxygennamespace:: core_lib
+.. doxygennamespace:: core
    :members:
