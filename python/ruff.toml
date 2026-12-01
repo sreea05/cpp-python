@@ -30,7 +30,7 @@ ignore = [
 dummy-variable-rgx = "^_.*"
 
 # The compiled bindings are reached only through the wrapper modules in
-# src/core_lib/, never directly.
+# src/core_lib/, never directly (see CONTRIBUTING.md).
 [lint.flake8-tidy-imports.banned-api]
 "core_lib._core".msg = "Use the public wrapper in core_lib instead; only src/core_lib/ may import the bindings."
 
