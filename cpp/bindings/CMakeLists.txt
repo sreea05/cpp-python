@@ -17,6 +17,7 @@ pybind11_add_module(
     _core
     src/main.cpp
     src/example.cpp
+    src/logger.cpp
     src/math.cpp
 )
 target_include_directories(_core PRIVATE

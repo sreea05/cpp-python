@@ -1,11 +1,14 @@
 add_library(core_lib STATIC
     src/core_lib.cpp
     src/example.cpp
+    src/logger.cpp
 )
 
 find_package(Eigen3 CONFIG REQUIRED)
 target_link_libraries(core_lib PUBLIC Eigen3::Eigen)
-target_link_libraries(core_lib PRIVATE $<BUILD_INTERFACE:core_warnings>)
+
+find_package(spdlog CONFIG REQUIRED)
+target_link_libraries(core_lib PRIVATE spdlog::spdlog $<BUILD_INTERFACE:core_warnings>)
 
 configure_file(
     inc/core_lib/version.hpp.in

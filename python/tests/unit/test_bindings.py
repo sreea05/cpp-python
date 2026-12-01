@@ -13,6 +13,7 @@ import pytest
 
 import core_lib
 from core_lib import _core  # noqa: TID251 - inspects the bindings only
+from core_lib.logger import Level
 
 PACKAGE_DIR = Path(core_lib.__file__).parent
 
@@ -61,3 +62,8 @@ def test_top_level_bindings_are_used_by_the_package() -> None:
     }
     unwrapped = top_level - _names_used_in(PACKAGE_DIR / "__init__.py")
     assert not unwrapped, f"bound in _core but not used by __init__.py: {sorted(unwrapped)}"
+
+
+def test_level_mirrors_the_cpp_enum() -> None:
+    cpp_levels = {name: int(value) for name, value in _core.logger.level.__members__.items()}
+    assert {level.name: level.value for level in Level} == cpp_levels
