@@ -50,7 +50,7 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
 ├── cpp/                        # Standalone C++ project
 │   ├── CMakeLists.txt          # Root — project settings, vcpkg toolchain, subdirectories
 │   ├── CMakePresets.json       # Presets: release and debug (with coverage)
-│   ├── vcpkg.json              # C++ dependencies (pinned by builtin-baseline): eigen3, gtest
+│   ├── vcpkg.json              # C++ dependencies (pinned by builtin-baseline): eigen3, spdlog, gtest
 │   ├── docs/               # Docs config: Doxygen + Sphinx/Breathe source
 │   │   ├── Doxyfile            # Doxygen configuration for C++ API docs
 │   │   ├── conf.py

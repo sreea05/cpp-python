@@ -1,0 +1,93 @@
+"""Unit tests for core_lib.logger."""
+
+import logging
+import threading
+
+import pytest
+
+from core_lib.logger import PYTHON_LOGGER_NAME, TRACE, Level, Logger
+
+
+def test_get_returns_same_instance() -> None:
+    assert Logger.get() is Logger.get()
+
+
+def test_direct_construction_is_rejected() -> None:
+    with pytest.raises(TypeError, match=r"Logger\.get\(\)"):
+        Logger()
+
+
+def test_get_level_returns_level_enum() -> None:
+    assert isinstance(Logger.get().get_level(), Level)
+
+
+@pytest.mark.parametrize("level", list(Level))
+def test_set_and_get_level_roundtrip(level: Level) -> None:
+    Logger.get().set_level(level)
+    assert Logger.get().get_level() == level
+
+
+@pytest.mark.parametrize("value", [-1, 7, 99])
+def test_set_level_rejects_invalid_value(value: int) -> None:
+    Logger.get().set_level(Level.WARN)
+    with pytest.raises(ValueError, match="Invalid log level"):
+        Logger.get().set_level(value)  # type: ignore[arg-type]
+    assert Logger.get().get_level() == Level.WARN
+
+
+@pytest.mark.parametrize(
+    ("method", "python_level"),
+    [
+        ("trace", TRACE),
+        ("debug", logging.DEBUG),
+        ("info", logging.INFO),
+        ("warn", logging.WARNING),
+        ("error", logging.ERROR),
+        ("critical", logging.CRITICAL),
+    ],
+)
+def test_cpp_messages_reach_python_logging(
+    caplog: pytest.LogCaptureFixture, method: str, python_level: int
+) -> None:
+    Logger.get().set_level(Level.TRACE)
+    with caplog.at_level(TRACE, logger=PYTHON_LOGGER_NAME):
+        getattr(Logger.get(), method)(f"{method} message")
+    assert [(r.name, r.levelno, r.getMessage()) for r in caplog.records] == [
+        (PYTHON_LOGGER_NAME, python_level, f"{method} message")
+    ]
+
+
+def test_cpp_level_filters_before_python_logging(caplog: pytest.LogCaptureFixture) -> None:
+    Logger.get().set_level(Level.WARN)
+    with caplog.at_level(TRACE, logger=PYTHON_LOGGER_NAME):
+        Logger.get().info("hidden")
+        Logger.get().warn("shown")
+    assert [r.getMessage() for r in caplog.records] == ["shown"]
+
+
+def test_forwarding_can_be_disabled(
+    caplog: pytest.LogCaptureFixture, capfd: pytest.CaptureFixture[str]
+) -> None:
+    Logger.get().set_level(Level.INFO)
+    Logger.get().forward_to_python_logging(False)
+    with caplog.at_level(TRACE, logger=PYTHON_LOGGER_NAME):
+        Logger.get().info("to stderr")
+        Logger.get().flush()
+    assert caplog.records == []
+    assert "[core_lib] [info] to stderr" in capfd.readouterr().err
+
+
+def test_forwarding_from_other_threads(caplog: pytest.LogCaptureFixture) -> None:
+    Logger.get().set_level(Level.INFO)
+    with caplog.at_level(logging.INFO, logger=PYTHON_LOGGER_NAME):
+
+        def worker() -> None:
+            for _ in range(100):
+                Logger.get().info("x")
+
+        threads = [threading.Thread(target=worker) for _ in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+    assert len(caplog.records) == 400

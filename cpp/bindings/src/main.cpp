@@ -9,6 +9,7 @@ PYBIND11_MODULE(_core, m)
 {
     m.doc() = "Compiled C++ core of the core_lib package.";
     m.attr("__version__") = std::string(core::version);
+    add_logger(m);
     add_math(m);
     add_example(m);
 }
