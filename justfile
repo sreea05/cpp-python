@@ -26,31 +26,73 @@ cpp-build preset="release":
 
 # Build and run the C++ tests (preset: release, debug, asan or tsan; kind: unit or integration)
 cpp-test preset="release" kind="": (cpp-build preset)
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # The HTML report is written even when tests fail.
+    cd {{ cpp_dir }}
     # Start the coverage counts (debug build only) from zero.
-    cd {{ cpp_dir }} && find build/{{ preset }} -name '*.gcda' -delete
-    cd {{ cpp_dir }} && "{{ ctest_exe }}" --preset {{ preset }} \
-        {{ if kind == "" { "" } else { "-L '^" + kind + "$'" } }}
+    find build/{{ preset }} -name '*.gcda' -delete
+    results=build/{{ preset }}/test-results/{{ if kind == "" { "all" } else { kind } }}
+    rm -f "$results.xml" "$results.html"
+    status=0
+    "{{ ctest_exe }}" --preset {{ preset }} \
+        {{ if kind == "" { "" } else { "-L '^" + kind + "$'" } }} \
+        --output-junit "$PWD/$results.xml" || status=$?
+    if [[ -f "$results.xml" ]]; then
+        "{{ venv_bin }}/python" "{{ justfile_directory() }}/tools/test_report.py" "$results.xml" "$results.html" \
+            "C++ tests · {{ preset }} · {{ if kind == "" { "all" } else { kind } }}"
+        echo "Test report: {{ cpp_dir }}/$results.html"
+    fi
+    exit "$status"
 
 # Run the C++ tests (debug) with a coverage report (coverage must be 100%)
 cpp-test-coverage: (cpp-test "debug")
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # The report is written even when coverage is below 100%.
+    cd {{ cpp_dir }}
     # Delete the objects and coverage notes of deleted sources, which gcovr
     # would otherwise report as uncovered.
-    "{{ venv_bin }}/ninja" -C {{ cpp_dir }}/build/debug -t cleandead >/dev/null
-    find {{ cpp_dir }}/build/debug -name '*.gcno' | while read -r f; do [[ -f "${f%.gcno}.o" ]] || rm -f "$f"; done
-    rm -rf {{ cpp_dir }}/coverage/html && mkdir -p {{ cpp_dir }}/coverage/html
-    cd {{ cpp_dir }} && "{{ venv_bin }}/gcovr" --config gcovr/gcovr.cfg --root . --filter 'lib/src/' --filter 'lib/inc/' \
+    "{{ venv_bin }}/ninja" -C build/debug -t cleandead >/dev/null
+    find build/debug -name '*.gcno' | while read -r f; do [[ -f "${f%.gcno}.o" ]] || rm -f "$f"; done
+    rm -rf coverage/html && mkdir -p coverage/html
+    status=0
+    "{{ venv_bin }}/gcovr" --config gcovr/gcovr.cfg --root . --filter 'lib/src/' --filter 'lib/inc/' \
         --exclude-unreachable-branches --exclude-throw-branches --decisions \
         --html-template-dir gcovr/templates \
         --print-summary --html-details coverage/html/index.html --txt \
-        --fail-under-line 100 --fail-under-branch 100 --fail-under-decision 100
+        --fail-under-line 100 --fail-under-branch 100 --fail-under-decision 100 || status=$?
+    echo "Coverage report: {{ cpp_dir }}/coverage/html/index.html"
+    exit "$status"
 
 # Build (release) and run the Python tests (kind: unit or integration)
-py-test kind="": (cpp-build "release")
-    cd {{ py_dir }} && uv run pytest {{ if kind == "" { "tests/unit/ tests/integration/" } else { "tests/" + kind + "/" } }} -v
+py-test kind="": (cpp-build "release") (_pytest kind "false")
 
 # Build (release) and run the Python tests with a coverage report (coverage must be 100%)
-py-test-coverage: (cpp-build "release")
-    cd {{ py_dir }} && uv run pytest tests/unit/ tests/integration/ -v --cov=core_lib --cov-branch --cov-report=term-missing --cov-report=html:coverage/html --cov-fail-under=100
+py-test-coverage: (cpp-build "release") (_pytest "" "true")
+
+# Run pytest (kind: unit, integration or both; coverage: true or false). The
+# HTML test report, and the coverage report, are written even when tests fail.
+_pytest kind coverage:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd {{ py_dir }}
+    results=test-results/{{ if kind == "" { "all" } else { kind } }}
+    rm -f "$results.xml" "$results.html"
+    {{ if coverage == "true" { "rm -rf coverage/html" } else { "" } }}
+    status=0
+    uv run pytest {{ if kind == "" { "tests/unit/ tests/integration/" } else { "tests/" + kind + "/" } }} -v \
+        {{ if coverage == "true" { "--cov=core_lib --cov-branch --cov-report=term-missing --cov-report=html:coverage/html --cov-fail-under=100" } else { "" } }} \
+        -o junit_logging=all --junitxml="$results.xml" || status=$?
+    if [[ -f "$results.xml" ]]; then
+        "{{ venv_bin }}/python" "{{ justfile_directory() }}/tools/test_report.py" "$results.xml" "$results.html" \
+            "Python tests · {{ if kind == "" { "all" } else { kind } }}"
+        echo "Test report: {{ py_dir }}/$results.html"
+    fi
+    if [[ {{ coverage }} == true && -f coverage/html/index.html ]]; then
+        echo "Coverage report: {{ py_dir }}/coverage/html/index.html"
+    fi
+    exit "$status"
 
 # ── Packages ──────────────────────────────────────────────────────────────────
 
@@ -105,25 +147,25 @@ py-lock-check:
 
 # Format Python code and sort imports (ruff)
 py-format:
-    cd {{ py_dir }} && uv run ruff check --select I --fix src/ tests/
-    cd {{ py_dir }} && uv run ruff format src/ tests/
+    cd {{ py_dir }} && uv run ruff check --select I --fix src/ tests/ ../tools/
+    cd {{ py_dir }} && uv run ruff format src/ tests/ ../tools/
 
 # Check Python formatting and import order (ruff)
 py-format-check:
-    cd {{ py_dir }} && uv run ruff format --check src/ tests/
-    cd {{ py_dir }} && uv run ruff check --select I src/ tests/
+    cd {{ py_dir }} && uv run ruff format --check src/ tests/ ../tools/
+    cd {{ py_dir }} && uv run ruff check --select I src/ tests/ ../tools/
 
 # Fix Python lint issues (ruff)
 py-lint-fix:
-    cd {{ py_dir }} && uv run ruff check --fix src/ tests/
+    cd {{ py_dir }} && uv run ruff check --fix src/ tests/ ../tools/
 
 # Check Python linting (ruff)
 py-lint-check:
-    cd {{ py_dir }} && uv run ruff check src/ tests/
+    cd {{ py_dir }} && uv run ruff check src/ tests/ ../tools/
 
 # Check the Python types (mypy)
 py-type-check:
-    cd {{ py_dir }} && uv run mypy src/ tests/
+    cd {{ py_dir }} && uv run mypy src/ tests/ ../tools/
 
 # Format C++ code (clang-format)
 cpp-format:
