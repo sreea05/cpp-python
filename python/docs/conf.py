@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, os.path.abspath("../src"))
 
 # -- Project information -----------------------------------------------------
-project = "core_lib"
+project = "core_lib (Python)"
 author = "sreea05"
 
 # -- General configuration ---------------------------------------------------
@@ -21,7 +21,8 @@ extensions = [
     "sphinx_autodoc_typehints",
 ]
 
-# Napoleon settings (Google-style docstrings)
+# Docstrings use reST field lists (:param x:).
+# Napoleon also accepts Google-style sections.
 napoleon_google_docstring = True
 napoleon_numpy_docstring = False
 
