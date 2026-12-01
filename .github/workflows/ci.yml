@@ -41,7 +41,7 @@ jobs:
         run: just py-lock-check
 
       - name: Python type check
-        run: just py-typecheck
+        run: just py-type-check
 
       - name: C++ build (debug)
         run: just cpp-build-debug

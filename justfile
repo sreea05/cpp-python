@@ -117,8 +117,8 @@ py-lint-fix:
 py-lint-check:
     cd {{ py_dir }} && uv run ruff check src/ tests/
 
-# Run Python type checker (mypy)
-py-typecheck:
+# Check the Python types (mypy)
+py-type-check:
     cd {{ py_dir }} && uv run mypy src/ tests/
 
 # Format C++ code (clang-format)
