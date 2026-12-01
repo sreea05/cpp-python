@@ -101,6 +101,12 @@ _pytest kind coverage:
     fi
     exit "$status"
 
+# Coverage (a debug build) runs before the release build, so the Python tests
+# use the release extension.
+[doc("Run every check CI runs; do this before opening a pull request")]
+[group("checks")]
+check: cpp-format-check py-format-check py-lint-check py-type-check py-lock-check cpp-test-coverage cpp-test cpp-tidy py-stubs-check py-test py-test-coverage cpp-package py-package (cpp-test "asan") (cpp-test "tsan") cpp-docs py-docs
+
 # Format the C++ code (clang-format)
 [group("checks")]
 cpp-format:
