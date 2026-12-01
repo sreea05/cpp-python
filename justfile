@@ -11,7 +11,7 @@ default:
 
 # Install all dependencies
 install:
-    cd {{py_dir}} && uv sync
+    cd {{py_dir}} && uv sync --locked
     cd {{cpp_dir}} && vcpkg install
 
 # ── C++ build ─────────────────────────────────────────────────────────────────
@@ -92,6 +92,10 @@ py-build-pkg:
     cd {{py_dir}} && uv build --wheel
 
 # ── Lint / Format ─────────────────────────────────────────────────────────────
+
+# Check python/uv.lock matches python/pyproject.toml
+py-lock-check:
+    cd {{py_dir}} && uv lock --check
 
 # Format Python code and sort imports (ruff)
 py-format:
