@@ -66,7 +66,8 @@ For example: `C++: Add geometry.hypotenuse`.
   otherwise.
 - Check inputs and throw `std::invalid_argument` for invalid ones. Python
   users then get a `ValueError`.
-- Document units and conventions (units, valid ranges, coordinate systems) in the header.
+- Document units and conventions (valid ranges, coordinate systems) in the
+  header.
 - Take vectors and matrices as `const core::math::vector_cref&` /
   `const core::math::matrix_cref&`, and return `core::math::vector` /
   `core::math::matrix` by value. Neither is then copied between C++ and Python
