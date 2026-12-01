@@ -83,8 +83,16 @@ cpp-package:
 
 # ── Python package ───────────────────────────────────────────────────────────
 
-# Build a Python wheel. --no-build-isolation builds with python/.venv, so uv.lock
-# pins the build tools, as it does for the tests.
+# Build a Python wheel for this machine.
+#
+# --no-build-isolation builds with python/.venv, so uv.lock pins the build
+# tools, as it does for the tests.
+#
+# The wheel works with the venv's Python version, on Linux systems at least as
+# new as this one. For portable (manylinux) wheels, run cibuildwheel from the
+# repository root (needs Docker; configured in python/pyproject.toml; last used
+# with version 4.3.5):
+#     uvx cibuildwheel python
 py-package:
     rm -rf {{ py_dir }}/dist
     cd {{ py_dir }} && uv build --wheel --no-build-isolation --python .venv/bin/python
