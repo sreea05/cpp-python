@@ -50,7 +50,7 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
 ├── cpp/                        # Standalone C++ project
 │   ├── CMakeLists.txt          # Root — project settings, vcpkg toolchain, subdirectories
 │   ├── CMakePresets.json       # Presets: release and debug (with coverage)
-│   ├── vcpkg.json              # C++ dependencies: gtest
+│   ├── vcpkg.json              # C++ dependencies (pinned by builtin-baseline): gtest
 │   ├── docs/               # Docs config: Doxygen + Sphinx/Breathe source
 │   │   ├── Doxyfile            # Doxygen configuration for C++ API docs
 │   │   ├── conf.py
@@ -100,7 +100,7 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
 |------|---------|---------|
 | **GCC / Clang** (C++20) | Compile C++ | System package manager |
 | **uv** | Python + dev tooling | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
-| **vcpkg** | C++ package manager | See [vcpkg Getting Started](https://vcpkg.io/en/getting-started) |
+| **vcpkg** | C++ package manager | `tools/install-vcpkg.sh ~/vcpkg` (installs the version `cpp/vcpkg.json` pins) |
 | **just** | Task runner | `cargo install just` or see [just docs](https://github.com/casey/just#installation) |
 | **doxygen** *(optional)* | C++ API docs | System package manager (`apt install doxygen`, `brew install doxygen`) |
 
@@ -113,8 +113,8 @@ git clone <your-repo-url>
 cd <your-project>
 ```
 
-> **Tip**: Set `VCPKG_ROOT` in your shell profile before running `just install`:
-> `export VCPKG_ROOT=/path/to/vcpkg`
+> **Tip**: Install vcpkg at the pinned version and set `VCPKG_ROOT` in your shell profile before running `just install`:
+> `tools/install-vcpkg.sh ~/vcpkg && export VCPKG_ROOT=~/vcpkg`
 
 Install all dependencies, then build and test:
 

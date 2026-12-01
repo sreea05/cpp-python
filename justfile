@@ -12,10 +12,10 @@ default:
 
 # ── Dependencies ──────────────────────────────────────────────────────────────
 
-# Install all dependencies
+# Install the Python tools and C++ libraries (uses $VCPKG_ROOT/vcpkg)
 install:
     cd {{ py_dir }} && uv sync --locked
-    cd {{ cpp_dir }} && vcpkg install --x-feature=tests
+    cd {{ cpp_dir }} && "${VCPKG_ROOT:?set VCPKG_ROOT to your vcpkg directory (see README)}/vcpkg" install --x-feature=tests
 
 # ── Build and test ────────────────────────────────────────────────────────────
 
