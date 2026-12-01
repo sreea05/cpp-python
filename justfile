@@ -1,3 +1,5 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
 cpp_dir := "cpp"
 py_dir := "python"
 venv_bin := justfile_directory() / py_dir / ".venv" / "bin"
