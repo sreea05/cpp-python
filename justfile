@@ -26,12 +26,14 @@ cpp-build preset="release":
 
 # Build and run the C++ tests (preset: release or debug; kind: unit or integration)
 cpp-test preset="release" kind="": (cpp-build preset)
+    # Start the coverage counts (debug build only) from zero.
+    cd {{ cpp_dir }} && find build/{{ preset }} -name '*.gcda' -delete
     cd {{ cpp_dir }} && "{{ ctest_exe }}" --preset {{ preset }} \
         {{ if kind == "" { "" } else { "-L '^" + kind + "$'" } }}
 
 # Run the C++ tests (debug) with a coverage report (coverage must be 100%)
 cpp-test-coverage: (cpp-test "debug")
-    mkdir -p {{ cpp_dir }}/coverage/html
+    rm -rf {{ cpp_dir }}/coverage/html && mkdir -p {{ cpp_dir }}/coverage/html
     cd {{ cpp_dir }} && "{{ venv_bin }}/gcovr" --root . --filter 'lib/src/' --filter 'lib/inc/' \
         --exclude-unreachable-branches --exclude-throw-branches --decisions \
         --html-template-dir gcovr_templates \
