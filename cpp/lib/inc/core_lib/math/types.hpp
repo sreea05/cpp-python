@@ -13,14 +13,18 @@
 namespace core::math
 {
     /// @brief A dynamic-size column vector of double-precision floating-point values.
+    /// @ingroup core_types
     using vector = Eigen::VectorXd;
 
     /// @brief A dynamic-size, row-major matrix of double-precision floating-point values.
+    /// @ingroup core_types
     using matrix = Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor>;
 
     /// @brief Read-only view of a @ref vector, or of a contiguous 1-D numpy array, without copying.
+    /// @ingroup core_types
     using vector_cref = Eigen::Ref<const vector>;
 
     /// @brief Read-only view of a @ref matrix, or of a C-contiguous 2-D numpy array, without copying.
+    /// @ingroup core_types
     using matrix_cref = Eigen::Ref<const matrix>;
 } // namespace core::math

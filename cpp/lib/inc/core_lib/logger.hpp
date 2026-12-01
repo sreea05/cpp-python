@@ -16,6 +16,7 @@ namespace core
 {
     /**
      * @brief Thread-safe singleton logger backed by spdlog.
+     * @ingroup core_classes
      *
      * Wraps an spdlog logger writing to stderr and exposes a simplified interface for
      * emitting messages at the standard severity levels.  Only one instance
