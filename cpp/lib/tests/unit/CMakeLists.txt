@@ -1,4 +1,7 @@
-add_executable(unit_tests test_core_lib.cpp)
+add_executable(unit_tests
+    test_core_lib.cpp
+    test_version.cpp
+)
 
 target_link_libraries(unit_tests
     PRIVATE
