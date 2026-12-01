@@ -33,10 +33,6 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
   - [Usage](#usage)
   - [Recipe reference](#recipe-reference)
   - [Customizing this template](#customizing-this-template)
-    - [C++ library](#c-library)
-    - [C++ bindings](#c-bindings)
-    - [C++ tests](#c-tests)
-    - [Python package](#python-package)
 
 ## Project structure
 
@@ -295,43 +291,16 @@ Run `just` with no arguments to list all available recipes.
 
 ## Customizing this template
 
-To rename `core_lib` / `_core` to your own project name (e.g. `my_lib` / `_my_lib`), update the following files. Replace `core_lib` with your library name (use underscores for C++/Python identifiers) and `my_lib` with whatever name you choose.
+On a fresh copy of the template, run `just install`, then rename the project,
+C++ namespace, repository and author in one go:
 
-### C++ library
+```bash
+tools/rename_project.py --package my_lib --namespace mylib \
+    --repo your-name/my-lib --author "Your Name" --email you@example.com
+```
 
-| File | What to change |
-|------|----------------|
-| `cpp/CMakeLists.txt` | `project(core_lib CXX)` → `project(my_lib CXX)` |
-| `cpp/lib/CMakeLists.txt` | `add_library(core_lib ...)` and all `core_lib` target references |
-| `cpp/lib/inc/core_lib/` | Rename directory to `my_lib/`; update `namespace core` → your namespace |
-| `cpp/lib/src/*.cpp` | Update `#include` and `namespace` |
-| `cpp/docs/Doxyfile` | Update `PROJECT_NAME` to `"my_lib"` |
-
-### C++ bindings
-
-| File | What to change |
-|------|----------------|
-| `cpp/bindings/CMakeLists.txt` | `target_link_libraries(_core PRIVATE core_lib)` → `my_lib`; update `_py_pkg_dir` path and `install(TARGETS _core DESTINATION ...)` |
-| `cpp/bindings/src/*.cpp` | `#include <core_lib/...>` → `<my_lib/...>`; update `core::` namespace references |
-
-> **Tip**: If you also want to rename the pybind11 module from `_core` to e.g. `_my_lib`, update `PYBIND11_MODULE(_core, m)` in `cpp/bindings/src/main.cpp`, `pybind11_add_module(_core ...)` in `cpp/bindings/CMakeLists.txt`, and the import in `python/src/<pkg>/__init__.py`.
-
-### C++ tests
-
-| File | What to change |
-|------|----------------|
-| `cpp/lib/tests/unit/CMakeLists.txt` | Executable name `unit_tests` and `core_lib` link target |
-| `cpp/lib/tests/unit/*.cpp` | Update `#include` and `namespace` |
-| `cpp/lib/tests/integration/CMakeLists.txt` | Executable name `integration_tests` and `core_lib` link target |
-| `cpp/lib/tests/integration/*.cpp` | Update `#include` and `namespace` |
-
-### Python package
-
-| File | What to change |
-|------|----------------|
-| `python/pyproject.toml` | `name = "core_lib"` → `"my_lib"`; `wheel.packages = ["src/core_lib"]` → `["src/my_lib"]` |
-| `python/src/core_lib/` | Rename directory to `my_lib/` |
-| `python/src/core_lib/__init__.py` | Update `from core_lib._core import ...` → `from my_lib._core import ...` |
-| `python/tests/**/*.py` | Update `import core_lib` → `import my_lib` and all references |
-| `python/docs/conf.py` | Update `project = "core_lib"` → `"my_lib"` |
-| `python/docs/api.rst` | Update module name and documented members |
+It replaces `core_lib` (CMake project and target, include folder, Python
+package), the C++ namespace `core` (and the `CORE_` CMake option prefix), the
+repository `sreea05/cpp-python` and the author in every tracked file, renames
+the matching files and folders, and reformats the code. Review the result with
+`git diff`, run `just clean && just install && just check`, and commit.
