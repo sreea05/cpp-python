@@ -1,0 +1,49 @@
+name: Set up the toolchain
+description: >-
+  Install uv, just, vcpkg and the project's dependencies (`just install`), so
+  every just recipe can run.
+
+inputs:
+  python-version:
+    description: Python version to use; empty means python/.python-version
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+        enable-cache: true
+        cache-dependency-glob: python/uv.lock
+
+    - name: Install just
+      shell: bash
+      run: uv tool install rust-just==1.59.0
+
+    # The cache key includes the compiler ($CXX, set by jobs that choose one;
+    # otherwise the runner default, g++), so GCC and Clang builds of the C++
+    # libraries are cached separately.
+    - name: Set the vcpkg folders
+      id: vcpkg
+      shell: bash
+      run: |
+        echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+        echo "VCPKG_DEFAULT_BINARY_CACHE=$RUNNER_TEMP/vcpkg-cache" >> "$GITHUB_ENV"
+        mkdir -p "$RUNNER_TEMP/vcpkg-cache"
+        echo "compiler=$(basename "${CXX:-g++}")" >> "$GITHUB_OUTPUT"
+
+    - name: Cache the built C++ libraries
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/vcpkg-cache
+        key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ steps.vcpkg.outputs.compiler }}-${{ hashFiles('cpp/vcpkg.json') }}
+
+    - name: Install vcpkg at the pinned version
+      shell: bash
+      run: tools/install-vcpkg.sh "$VCPKG_ROOT"
+
+    - name: Install the dependencies
+      shell: bash
+      run: just install

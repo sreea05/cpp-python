@@ -16,19 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v7
-
-      - name: Install just
-        uses: extractions/setup-just@v2
-
-      - name: Install vcpkg at the pinned version
-        run: |
-          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
-          tools/install-vcpkg.sh "$RUNNER_TEMP/vcpkg"
-
-      - name: Install dependencies
-        run: just install
+      - uses: ./.github/actions/setup
 
       - name: C++ format check
         run: just cpp-format-check
