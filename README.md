@@ -201,7 +201,7 @@ just cpp-format-check    # check formatting (CI)
 ### Type checking (mypy)
 
 ```bash
-just py-typecheck        # strict type-checking on src/ and tests/
+just py-type-check        # strict type-checking on src/ and tests/
 ```
 
 Mypy is configured in `python/mypy.ini` with `strict = True`. The `core_lib._core` C extension module is excluded from import checks since it is generated at build time.
@@ -306,7 +306,7 @@ except ValueError as e:
 | `just py-format-check` | Check Python formatting and import order |
 | `just py-lint-fix` | Auto-fix Python lint issues |
 | `just py-lint-check` | Check Python linting |
-| `just py-typecheck` | Run mypy strict type checking on Python code |
+| `just py-type-check` | Run mypy strict type checking on Python code |
 | `just cpp-format` | Auto-format C++ code |
 | `just cpp-format-check` | Check C++ formatting |
 | `just cpp-docs` | Generate C++ API documentation (Doxygen + Sphinx) |
