@@ -39,8 +39,12 @@ pythonpath = ["src"]
 cmake.build-type = "Release"
 cmake.source-dir = "../cpp"
 cmake.define.BUILD_TESTING = "OFF"
+# Only the extension goes into the wheel, not the C++ headers/static library.
+install.components = ["python"]
 build-dir = "build/release"
-wheel.packages = ["src/core_lib"]
+# The wheel's files come only from that CMake component, not from src/, which
+# may hold extensions from development builds.
+wheel.packages = []
 
 [build-system]
 requires = ["scikit-build-core>=0.12", "pybind11>=3"]

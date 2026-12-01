@@ -16,12 +16,13 @@ find_package(pybind11 CONFIG REQUIRED)
 pybind11_add_module(_core bindings.cpp)
 target_link_libraries(_core PRIVATE core_lib)
 
-# Copy extension to Python package for development (skipped during wheel builds).
+# Copy extension to Python package for development. Skipped during wheel builds
+# (scikit-build-core defines SKBUILD), which install it via the python component.
 # A custom target marked ALL runs on every build even when _core is up-to-date,
 # so switching between Debug and Release always updates the extension.
 # copy_if_different avoids touching the file when content hasn't changed.
 set(_py_pkg_dir "${PROJECT_SOURCE_DIR}/../python/src/core_lib")
-if(EXISTS "${_py_pkg_dir}")
+if(EXISTS "${_py_pkg_dir}" AND NOT DEFINED SKBUILD)
     add_custom_target(copy_core_binding ALL
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             $<TARGET_FILE:_core>
@@ -32,5 +33,15 @@ if(EXISTS "${_py_pkg_dir}")
     add_dependencies(copy_core_binding _core)
 endif()
 
-# Install the extension into the core_lib package directory (used by scikit-build-core)
-install(TARGETS _core DESTINATION core_lib)
+# Wheel contents (used by scikit-build-core): the extension plus the pure-Python
+# package files.
+install(TARGETS _core LIBRARY DESTINATION core_lib COMPONENT python)
+if(DEFINED SKBUILD)
+    install(DIRECTORY "${_py_pkg_dir}/"
+        DESTINATION core_lib
+        COMPONENT python
+        FILES_MATCHING
+            PATTERN "*.py"
+            PATTERN "__pycache__" EXCLUDE
+    )
+endif()
