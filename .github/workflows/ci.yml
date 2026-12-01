@@ -44,10 +44,10 @@ jobs:
         run: just py-type-check
 
       - name: C++ build (debug)
-        run: just cpp-build-debug
+        run: just cpp-build debug
 
       - name: C++ build (release)
-        run: just cpp-build-release
+        run: just cpp-build
 
       - name: C++ tests with coverage (debug)
         run: just cpp-test-coverage
