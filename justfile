@@ -34,7 +34,7 @@ cpp-test preset="release" kind="": (cpp-build preset)
 # Run the C++ tests (debug) with a coverage report (coverage must be 100%)
 cpp-test-coverage: (cpp-test "debug")
     rm -rf {{ cpp_dir }}/coverage/html && mkdir -p {{ cpp_dir }}/coverage/html
-    cd {{ cpp_dir }} && "{{ venv_bin }}/gcovr" --root . --filter 'lib/src/' --filter 'lib/inc/' \
+    cd {{ cpp_dir }} && "{{ venv_bin }}/gcovr" --config gcovr/gcovr.cfg --root . --filter 'lib/src/' --filter 'lib/inc/' \
         --exclude-unreachable-branches --exclude-throw-branches --decisions \
         --html-template-dir gcovr/templates \
         --print-summary --html-details coverage/html/index.html --txt \
