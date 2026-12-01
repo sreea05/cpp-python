@@ -26,6 +26,11 @@ dev = [
     "sphinx-autodoc-typehints==3.9.11",
 ]
 
+[tool.uv]
+# Don't install core_lib into python/.venv: an installed copy would hide the
+# extension that each C++ build copies into src/. Code imports it from src/.
+package = false
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
