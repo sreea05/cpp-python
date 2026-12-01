@@ -1,7 +1,14 @@
 add_library(core_lib STATIC src/core_lib.cpp)
 
+configure_file(
+    inc/core_lib/version.hpp.in
+    ${CMAKE_CURRENT_BINARY_DIR}/generated/core_lib/version.hpp
+    @ONLY
+)
+
 target_include_directories(core_lib PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/inc>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated>
     $<INSTALL_INTERFACE:inc>
 )
 

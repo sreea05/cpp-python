@@ -1,0 +1,19 @@
+#pragma once
+
+#include <string_view>
+
+/// @file
+/// @brief Library version. CMake generates `core_lib/version.hpp` from this
+///        template, using project(VERSION ...) in cpp/CMakeLists.txt.
+
+namespace core
+{
+    /// @brief Major version number.
+    inline constexpr int version_major = @PROJECT_VERSION_MAJOR@;
+    /// @brief Minor version number.
+    inline constexpr int version_minor = @PROJECT_VERSION_MINOR@;
+    /// @brief Patch version number.
+    inline constexpr int version_patch = @PROJECT_VERSION_PATCH@;
+    /// @brief Full version string, e.g. "1.2.3".
+    inline constexpr std::string_view version = "@PROJECT_VERSION@";
+} // namespace core

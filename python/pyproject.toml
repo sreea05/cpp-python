@@ -1,6 +1,6 @@
 [project]
 name = "core_lib"
-version = "0.1.0"
+dynamic = ["version"]
 description = "A C++ library exposed to Python via pybind11"
 readme = "../README.md"
 license = "MIT"
@@ -51,6 +51,13 @@ build-dir = "build/release"
 # The wheel's files come only from that CMake component, not from src/, which
 # may hold extensions from development builds.
 wheel.packages = []
+
+# The version is defined once, in project(VERSION ...) in cpp/CMakeLists.txt.
+[[tool.dynamic-metadata]]
+provider = "scikit_build_core.metadata.regex"
+field = "version"
+input = "../cpp/CMakeLists.txt"
+regex = 'project\(core_lib\s+VERSION\s+(?P<value>[0-9]+\.[0-9]+\.[0-9]+)'
 
 [build-system]
 requires = ["scikit-build-core>=1.1", "pybind11>=3"]

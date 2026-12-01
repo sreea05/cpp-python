@@ -3,6 +3,11 @@ API Reference
 
 .. module:: core_lib
 
+.. data:: __version__
+   :type: str
+
+   The package version, e.g. ``"0.1.0"`` (the same as the C++ ``core::version``).
+
 Arithmetic functions
 --------------------
 
