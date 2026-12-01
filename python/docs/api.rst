@@ -8,6 +8,11 @@ API Reference
 
    The package version, e.g. ``"0.1.0"`` (the same as the C++ ``core::version``).
 
+Functions
+---------
+
+.. autofunction:: core_lib.example.scale_matrix
+
 Arithmetic functions
 --------------------
 

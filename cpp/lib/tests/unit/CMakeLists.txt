@@ -1,5 +1,6 @@
 add_executable(unit_tests
     test_core_lib.cpp
+    test_example.cpp
     test_version.cpp
 )
 

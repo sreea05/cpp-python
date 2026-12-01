@@ -1,4 +1,10 @@
-add_library(core_lib STATIC src/core_lib.cpp)
+add_library(core_lib STATIC
+    src/core_lib.cpp
+    src/example.cpp
+)
+
+find_package(Eigen3 CONFIG REQUIRED)
+target_link_libraries(core_lib PUBLIC Eigen3::Eigen)
 target_link_libraries(core_lib PRIVATE $<BUILD_INTERFACE:core_warnings>)
 
 configure_file(

@@ -1,7 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
   "builtin-baseline": "b472291f295551b7127359ea38fdd2ca092f6f1b",
-  "dependencies": [],
+  "dependencies": [
+    "eigen3"
+  ],
   "features": {
     "tests": {
       "description": "Build the C++ unit and integration tests",

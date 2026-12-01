@@ -16,6 +16,7 @@ find_package(pybind11 CONFIG REQUIRED)
 pybind11_add_module(
     _core
     src/main.cpp
+    src/example.cpp
     src/math.cpp
 )
 target_include_directories(_core PRIVATE
@@ -23,6 +24,9 @@ target_include_directories(_core PRIVATE
 )
 
 target_link_libraries(_core PRIVATE core_lib core_warnings)
+
+find_package(Eigen3 CONFIG REQUIRED)
+target_link_libraries(_core PRIVATE Eigen3::Eigen)
 
 # Copy extension to Python package for development. Skipped during wheel builds
 # (scikit-build-core defines SKBUILD), which install it via the python component.
