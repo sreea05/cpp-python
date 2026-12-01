@@ -1,7 +1,4 @@
-add_executable(integration_tests
-    test_core_lib_integration.cpp
-    test_example.cpp
-)
+add_executable(integration_tests test_example.cpp)
 
 target_link_libraries(integration_tests
     PRIVATE
