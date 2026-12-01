@@ -1,0 +1,27 @@
+# Everything the build and tools create, and nothing else: `just clean`
+# deletes whatever matches here, so never add files you want to keep.
+
+# Dependencies (just install)
+/python/.venv/
+/cpp/vcpkg_installed/
+
+# C++ builds, coverage and docs
+/cpp/build/
+/cpp/coverage/
+/cpp/docs/html/
+/cpp/docs/xml/
+/cpp/docs/sphinx/
+
+# Python extension, builds, coverage, docs and package
+/python/src/core_lib/_core.*.so
+/python/build/
+/python/coverage/
+/python/.coverage
+/python/docs/_build/
+/python/dist/
+
+# Tool caches
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
