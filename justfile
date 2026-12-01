@@ -52,6 +52,35 @@ py-test kind="": (cpp-build "release")
 py-test-coverage: (cpp-build "release")
     cd {{ py_dir }} && uv run pytest tests/unit/ tests/integration/ -v --cov=core_lib --cov-branch --cov-report=term-missing --cov-report=html:coverage/html --cov-fail-under=100
 
+# ── Packages ──────────────────────────────────────────────────────────────────
+
+# Build the C++ package zip for other CMake projects, and check it works
+cpp-package:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd {{ cpp_dir }}
+    # Build the library alone in Release and Debug, then zip both with CPack
+    # (see cpp/cmake/Packaging.cmake).
+    rm -rf dist
+    "{{ cmake_exe }}" --preset package
+    "{{ cmake_exe }}" --build build/package --config Release
+    "{{ cmake_exe }}" --build build/package --config Debug
+    "{{ venv_bin }}/cpack" --config build/package/CPackConfig.cmake -C "Release;Debug"
+
+    # Check: build cpp/test_package against the unzipped package, in both.
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    "{{ cmake_exe }}" -E chdir "$tmp" "{{ cmake_exe }}" -E tar xf "$PWD"/dist/*.zip
+    triplet=$(sed -n 's/^VCPKG_TARGET_TRIPLET:STRING=//p' build/package/CMakeCache.txt)
+    "{{ cmake_exe }}" -S test_package -B "$tmp/build" -G "Ninja Multi-Config" \
+        -DCMAKE_MAKE_PROGRAM="{{ venv_bin }}/ninja" \
+        -DCMAKE_PREFIX_PATH="$(echo "$tmp"/core_lib-*);$PWD/vcpkg_installed/$triplet"
+    for config in Release Debug; do
+        "{{ cmake_exe }}" --build "$tmp/build" --config "$config"
+        "$tmp/build/$config/test_package"
+    done
+    echo "C++ package: {{ cpp_dir }}/$(ls dist/*.zip)"
+
 # ── Python package ───────────────────────────────────────────────────────────
 
 # Build a Python wheel. --no-build-isolation builds with python/.venv, so uv.lock

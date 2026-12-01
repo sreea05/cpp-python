@@ -60,5 +60,8 @@ jobs:
       - name: C++ tests with coverage (debug)
         run: just cpp-test-coverage
 
+      - name: C++ package zip works in another project
+        run: just cpp-package
+
       - name: Python tests with coverage
         run: just py-test-coverage
