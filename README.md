@@ -120,19 +120,19 @@ Install all dependencies, then build and test:
 
 ```bash
 just install              # Python venv + C++ vcpkg packages
-just cpp-build-release    # compile library + bindings, copy extension to python/
-just cpp-test-release     # run C++ unit and integration tests
-just py-test-release      # run Python tests (imports the C++ extension)
+just cpp-build            # compile library + bindings (release), copy extension to python/
+just cpp-test             # run C++ unit and integration tests (CTest)
+just py-test              # run Python tests (imports the C++ extension)
 ```
 
-After `just cpp-build-release`, the compiled extension is copied into `python/src/core_lib/` so `import core_lib` works immediately.
+After `just cpp-build`, the compiled extension is copied into `python/src/core_lib/` so `import core_lib` works immediately.
 
 ## Building
 
 A single build command compiles the C++ `core_lib` static library **and** the `_core` pybind11 extension module. The extension is automatically copied into `python/src/core_lib/` after build.
 
 ```bash
-just cpp-build-release    # or just cpp-build-debug
+just cpp-build            # or: just cpp-build debug
 ```
 
 **What happens**: CMake builds two targets from the `cpp/` tree:
@@ -147,20 +147,20 @@ A custom `copy_core_binding` target copies the compiled `_core*.so` into `python
 ### C++ tests (Google Test)
 
 ```bash
-just cpp-test-release     # or just cpp-test-debug
-just cpp-test-unit-release       # unit tests only
-just cpp-test-integration-release # integration tests only
+just cpp-test                   # all tests, release build (or: just cpp-test debug)
+just cpp-test release unit      # unit tests only
+just cpp-test release integration # integration tests only
 ```
 
 ### Python tests (pytest)
 
 ```bash
-just py-test-release      # or just py-test-debug
-just py-test-unit-release          # unit tests only
-just py-test-integration-release   # integration tests only
+just py-test              # all tests, against the release build
+just py-test unit         # unit tests only
+just py-test integration  # integration tests only
 ```
 
-The `py-test-*` recipes depend on `cpp-build-*`, so the C++ extension is always built (and copied) before running tests.
+The `py-test` recipes build the release extension first, so the C++ extension is always built (and copied) before running tests.
 
 ## Test coverage
 
@@ -285,21 +285,10 @@ except ValueError as e:
 | Recipe | Description |
 |--------|-------------|
 | `just install` | Install Python venv (uv) and C++ packages (vcpkg) |
-| `just cpp-build-release` | Build library + bindings, copy extension to python/ (release) |
-| `just cpp-build-debug` | Build library + bindings, copy extension to python/ (debug, with coverage) |
-| `just cpp-test-release` | Build and run all C++ tests (release) |
-| `just cpp-test-debug` | Build and run all C++ tests (debug) |
-| `just cpp-test-unit-release` | Run C++ unit tests only (release) |
-| `just cpp-test-unit-debug` | Run C++ unit tests only (debug) |
-| `just cpp-test-integration-release` | Run C++ integration tests only (release) |
-| `just cpp-test-integration-debug` | Run C++ integration tests only (debug) |
+| `just cpp-build [preset]` | Build library + bindings, copy extension to python/ (preset: `release` (default) or `debug`, with coverage) |
+| `just cpp-test [preset] [unit\|integration]` | Build and run the C++ tests through CTest (all of them by default) |
 | `just cpp-test-coverage` | Run all C++ tests with debug build, produce gcovr report |
-| `just py-test-release` | Build extension and run Python tests (release) |
-| `just py-test-debug` | Build extension and run Python tests (debug) |
-| `just py-test-unit-release` | Run Python unit tests only (release) |
-| `just py-test-unit-debug` | Run Python unit tests only (debug) |
-| `just py-test-integration-release` | Run Python integration tests only (release) |
-| `just py-test-integration-debug` | Run Python integration tests only (debug) |
+| `just py-test [unit\|integration]` | Build the extension (release) and run the Python tests |
 | `just py-test-coverage` | Run Python tests with coverage report |
 | `just py-package` | Build a distributable Python wheel (`.whl`) into `python/dist/` |
 | `just py-format` | Auto-format Python code and sort imports |
