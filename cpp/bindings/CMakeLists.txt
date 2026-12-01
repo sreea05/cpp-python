@@ -23,7 +23,7 @@ target_include_directories(_core PRIVATE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/inc>
 )
 
-target_link_libraries(_core PRIVATE core_lib core_warnings)
+target_link_libraries(_core PRIVATE core_lib::core_lib core_warnings)
 
 find_package(Eigen3 CONFIG REQUIRED)
 target_link_libraries(_core PRIVATE Eigen3::Eigen)
