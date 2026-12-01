@@ -225,13 +225,13 @@ Output is written to `cpp/docs/build/` (git-ignored). Open `cpp/docs/build/index
 
 ### Python API docs (Sphinx)
 
-Python documentation is generated with [Sphinx](https://www.sphinx-doc.org/) using autodoc, Napoleon (Google-style docstrings), and `sphinx-autodoc-typehints`. Source files live in `python/docs/`.
+Python documentation is generated with [Sphinx](https://www.sphinx-doc.org/) using autodoc, Napoleon and `sphinx-autodoc-typehints`, from docstrings written with reST field lists (`:param x:`, `:return:`, `:raises:`). Sphinx documents only the names listed in `python/docs/api.rst`, and warnings fail the build.
 
 ```bash
 just py-docs
 ```
 
-Output is written to `python/docs/_build/` (git-ignored). Open `python/docs/_build/index.html` to browse.
+Output is written to `python/docs/build/` (git-ignored). Open `python/docs/build/index.html` to browse.
 
 ## Building the Python package
 

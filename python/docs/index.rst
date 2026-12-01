@@ -1,5 +1,5 @@
-core_lib
-========
+core_lib (Python)
+==================
 
 A C++ library exposed to Python via pybind11.
 

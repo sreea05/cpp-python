@@ -202,9 +202,9 @@ cpp-tidy: (cpp-build "release")
 cpp-docs:
     cd {{ cpp_dir }} && doxygen docs/Doxyfile
 
-# Generate Python documentation (Sphinx)
+# Build the Python API docs (Sphinx)
 py-docs:
-    cd {{ py_dir }} && uv run sphinx-build -b html docs docs/_build
+    cd {{ py_dir }} && uv run sphinx-build -W --keep-going -b html docs docs/build
 
 # ── Clean ─────────────────────────────────────────────────────────────────────
 
