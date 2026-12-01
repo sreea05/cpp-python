@@ -1,3 +1,4 @@
+# The Python package: name, version, licence and what it needs to run.
 [project]
 name = "core_lib"
 dynamic = ["version"]
@@ -14,6 +15,8 @@ dependencies = [
     "numpy>=2.4.4",
 ]
 
+# Development tools, installed into python/.venv by `just install`. Exact
+# versions, so everyone runs the same tools.
 [dependency-groups]
 dev = [
     "clang-format==22.1.1",
@@ -38,10 +41,12 @@ dev = [
 # extension that each C++ build copies into src/. Code imports it from src/.
 package = false
 
+# pytest runs tests/ and imports core_lib from src/.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
 
+# How the wheel is built: scikit-build-core runs CMake on cpp/.
 [tool.scikit-build]
 # Use the behaviour of the scikit-build-core version in [build-system], even
 # when a newer one is installed.
@@ -63,6 +68,8 @@ field = "version"
 input = "../cpp/CMakeLists.txt"
 regex = 'project\(core_lib\s+VERSION\s+(?P<value>[0-9]+\.[0-9]+\.[0-9]+)'
 
+# What a build tool must install to build the wheel itself (e.g. for
+# pip install python/). `just py-package` uses python/.venv instead.
 [build-system]
 requires = ["scikit-build-core>=1.1", "pybind11>=3"]
 build-backend = "scikit_build_core.build"
