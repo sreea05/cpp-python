@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/setup
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    # Commit titles like "workflows: Bump …", prefixed by the area changed.
+    commit-message:
+      prefix: workflows
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: /python
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: Python
+    groups:
+      python-dev-tools:
+        dependency-type: development
+      python-runtime:
+        dependency-type: production
+
+# vcpkg is not supported by Dependabot: bump "builtin-baseline" in
+# cpp/vcpkg.json by hand, then run tools/install-vcpkg.sh and just install.
