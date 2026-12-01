@@ -26,7 +26,7 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
     - [Type checking (mypy)](#type-checking-mypy)
     - [Pre-commit hook](#pre-commit-hook)
   - [Documentation](#documentation)
-    - [C++ API docs (Doxygen + Sphinx)](#c-api-docs-doxygen--sphinx)
+    - [C++ API docs (Doxygen)](#c-api-docs-doxygen)
     - [Python API docs (Sphinx)](#python-api-docs-sphinx)
   - [Building the Python package](#building-the-python-package)
   - [CI/CD](#cicd)
@@ -50,11 +50,8 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
 │   ├── CMakeLists.txt          # Root — project settings, vcpkg toolchain, subdirectories
 │   ├── CMakePresets.json       # Presets: release and debug (with coverage)
 │   ├── vcpkg.json              # C++ dependencies (pinned by builtin-baseline): eigen3, spdlog, gtest
-│   ├── docs/               # Docs config: Doxygen + Sphinx/Breathe source
-│   │   ├── Doxyfile            # Doxygen configuration for C++ API docs
-│   │   ├── conf.py
-│   │   ├── index.rst
-│   │   └── api.rst
+│   ├── docs/
+│   │   └── Doxyfile            # Doxygen configuration for C++ API docs
 │   ├── gcovr/templates/        # Custom gcovr HTML templates (decision coverage)
 │   ├── lib/
 │   │   ├── CMakeLists.txt      # core_lib static library
@@ -106,7 +103,7 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
 | **uv** | Python + dev tooling | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | **vcpkg** | C++ package manager | `tools/install-vcpkg.sh ~/vcpkg` (installs the version `cpp/vcpkg.json` pins) |
 | **just** | Task runner | `cargo install just` or see [just docs](https://github.com/casey/just#installation) |
-| **doxygen** *(optional)* | C++ API docs | System package manager (`apt install doxygen`, `brew install doxygen`) |
+| **doxygen**, **graphviz** *(optional)* | C++ API docs | System package manager (`apt install doxygen graphviz`) |
 
 > **Note**: cmake, ninja, and pybind11 are **not** required system installs — they are installed into `python/.venv/` by `just install`.
 
@@ -216,15 +213,15 @@ Mypy is configured in `python/mypy.ini` with `strict = True`. It checks calls in
 
 ## Documentation
 
-### C++ API docs (Doxygen + Sphinx)
+### C++ API docs (Doxygen)
 
-C++ headers use Doxygen-style `/** @brief ... */` comments. Documentation is generated in two steps: Doxygen produces XML, then Sphinx + [Breathe](https://breathe.readthedocs.io/) renders it as HTML:
+C++ headers use Doxygen-style `/** @brief ... */` comments. Doxygen renders them as HTML, with a searchable sidebar and include, call and class graphs (needs Graphviz):
 
 ```bash
 just cpp-docs
 ```
 
-Output is written to `cpp/docs/sphinx/` (git-ignored). Open `cpp/docs/sphinx/index.html` to browse.
+Output is written to `cpp/docs/build/` (git-ignored). Open `cpp/docs/build/index.html` to browse.
 
 ### Python API docs (Sphinx)
 
@@ -290,7 +287,7 @@ scale_matrix(np.array([[1.0, 2.0], [3.0, 4.0]]), 2.0)   # array([[2., 4.], [6., 
 | `just py-type-check` | Run mypy strict type checking on Python code |
 | `just cpp-format` | Auto-format C++ code |
 | `just cpp-format-check` | Check C++ formatting |
-| `just cpp-docs` | Generate C++ API documentation (Doxygen + Sphinx) |
+| `just cpp-docs` | Generate C++ API documentation (Doxygen) |
 | `just py-docs` | Generate Python API documentation (Sphinx) |
 | `just clean` | Remove all build artifacts |
 

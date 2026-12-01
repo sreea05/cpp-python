@@ -198,10 +198,9 @@ cpp-tidy: (cpp-build "release")
 
 # ── Documentation ────────────────────────────────────────────────────────────
 
-# Generate C++ API documentation (Doxygen + Sphinx/Breathe)
+# Build the C++ API docs (Doxygen)
 cpp-docs:
     cd {{ cpp_dir }} && doxygen docs/Doxyfile
-    cd {{ cpp_dir }} && "{{ venv_bin }}/sphinx-build" -b html docs docs/sphinx
 
 # Generate Python documentation (Sphinx)
 py-docs:
