@@ -73,7 +73,10 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
 │   │           └── test_core_lib_integration.cpp
 │   └── bindings/
 │       ├── CMakeLists.txt      # _core pybind11 module (finds Python + pybind11)
-│       └── bindings.cpp
+│       ├── inc/bindings.hpp    # Declares one add_<submodule>() per binding file
+│       └── src/
+│           ├── main.cpp        # PYBIND11_MODULE(_core): calls each add_<submodule>()
+│           └── math.cpp        # The core_lib._core.math submodule
 │
 └── python/                     # Python package (uv src layout)
     ├── pyproject.toml          # scikit-build-core backend; cmake + ninja + pybind11 dev deps
@@ -323,9 +326,9 @@ To rename `core_lib` / `_core` to your own project name (e.g. `my_lib` / `_my_li
 | File | What to change |
 |------|----------------|
 | `cpp/bindings/CMakeLists.txt` | `target_link_libraries(_core PRIVATE core_lib)` → `my_lib`; update `_py_pkg_dir` path and `install(TARGETS _core DESTINATION ...)` |
-| `cpp/bindings/bindings.cpp` | `#include "core_lib/core_lib.hpp"` → `"my_lib/my_lib.hpp"`; update `core::` namespace references |
+| `cpp/bindings/src/*.cpp` | `#include <core_lib/...>` → `<my_lib/...>`; update `core::` namespace references |
 
-> **Tip**: If you also want to rename the pybind11 module from `_core` to e.g. `_my_lib`, update `PYBIND11_MODULE(_core, m)` in `bindings.cpp`, `pybind11_add_module(_core ...)` in `cpp/bindings/CMakeLists.txt`, and the import in `python/src/<pkg>/__init__.py`.
+> **Tip**: If you also want to rename the pybind11 module from `_core` to e.g. `_my_lib`, update `PYBIND11_MODULE(_core, m)` in `cpp/bindings/src/main.cpp`, `pybind11_add_module(_core ...)` in `cpp/bindings/CMakeLists.txt`, and the import in `python/src/<pkg>/__init__.py`.
 
 ### C++ tests
 

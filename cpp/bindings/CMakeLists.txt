@@ -13,7 +13,15 @@ execute_process(
 )
 find_package(pybind11 CONFIG REQUIRED)
 
-pybind11_add_module(_core bindings.cpp)
+pybind11_add_module(
+    _core
+    src/main.cpp
+    src/math.cpp
+)
+target_include_directories(_core PRIVATE
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/inc>
+)
+
 target_link_libraries(_core PRIVATE core_lib core_warnings)
 
 # Copy extension to Python package for development. Skipped during wheel builds
