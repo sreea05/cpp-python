@@ -22,8 +22,10 @@ jobs:
       - name: Install just
         uses: extractions/setup-just@v2
 
-      - name: Set VCPKG_ROOT
-        run: echo "VCPKG_ROOT=$VCPKG_INSTALLATION_ROOT" >> "$GITHUB_ENV"
+      - name: Install vcpkg at the pinned version
+        run: |
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+          tools/install-vcpkg.sh "$RUNNER_TEMP/vcpkg"
 
       - name: Install dependencies
         run: just install
