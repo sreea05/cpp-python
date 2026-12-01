@@ -39,10 +39,31 @@ if(EXISTS "${_py_pkg_dir}" AND NOT DEFINED SKBUILD)
         VERBATIM
     )
     add_dependencies(copy_core_binding _core)
+
+    # Regenerate the committed type stubs (python/src/core_lib/_core/*.pyi)
+    # from the copied extension whenever _core is rebuilt, so they never go
+    # stale. The old stubs are removed first, so a deleted binding module loses
+    # its stub. Runs from python/ so ruff uses python/ruff.toml.
+    set(_stubs_stamp "${CMAKE_CURRENT_BINARY_DIR}/stubs.stamp")
+    add_custom_command(
+        OUTPUT "${_stubs_stamp}"
+        COMMAND ${CMAKE_COMMAND} -E rm -rf "${_py_pkg_dir}/_core"
+        COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${_py_pkg_dir}/.."
+            "${Python_EXECUTABLE}" -m pybind11_stubgen core_lib._core --exit-code
+            -o "${_py_pkg_dir}/.."
+        COMMAND "${Python_EXECUTABLE}" -m ruff format --quiet "${_py_pkg_dir}/_core"
+        COMMAND ${CMAKE_COMMAND} -E touch "${_stubs_stamp}"
+        DEPENDS _core
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/../python"
+        COMMENT "Generating Python type stubs in python/src/core_lib/_core/"
+        VERBATIM
+    )
+    add_custom_target(generate_stubs ALL DEPENDS "${_stubs_stamp}")
+    add_dependencies(generate_stubs copy_core_binding)
 endif()
 
 # Wheel contents (used by scikit-build-core): the extension plus the pure-Python
-# package files.
+# package files and type stubs.
 install(TARGETS _core LIBRARY DESTINATION core_lib COMPONENT python)
 if(DEFINED SKBUILD)
     install(DIRECTORY "${_py_pkg_dir}/"
@@ -50,6 +71,8 @@ if(DEFINED SKBUILD)
         COMPONENT python
         FILES_MATCHING
             PATTERN "*.py"
+            PATTERN "*.pyi"
+            PATTERN "py.typed"
             PATTERN "__pycache__" EXCLUDE
     )
 endif()
