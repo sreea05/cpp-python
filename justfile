@@ -16,12 +16,16 @@ install:
     cd {{ py_dir }} && uv sync --locked
     cd {{ cpp_dir }} && "${VCPKG_ROOT:?set VCPKG_ROOT to your vcpkg directory (see README)}/vcpkg" install --x-feature=tests
     uv run --project {{ py_dir }} pre-commit install
+    @echo "Installed: {{ py_dir }}/.venv/ (Python and dev tools), {{ cpp_dir }}/vcpkg_installed/ (C++ libraries)"
 
 # Build the C++ library, tests and Python extension (preset: release, debug, asan or tsan)
 [group("build and test")]
 cpp-build preset="release":
     cd {{ cpp_dir }} && "{{ cmake_exe }}" --preset {{ preset }}
     cd {{ cpp_dir }} && "{{ cmake_exe }}" --build --preset {{ preset }}
+    @echo "Build: {{ cpp_dir }}/build/{{ preset }}/"
+    @if grep -q '^CORE_BUILD_BINDINGS:BOOL=ON' {{ cpp_dir }}/build/{{ preset }}/CMakeCache.txt; then \
+        echo "Python extension and type stubs: {{ py_dir }}/src/core_lib/"; fi
 
 # Build and run the C++ tests (preset: release, debug, asan or tsan; kind: unit or integration)
 [group("build and test")]
@@ -165,11 +169,13 @@ py-stubs-check: (cpp-build "release")
 [group("docs")]
 cpp-docs:
     cd {{ cpp_dir }} && doxygen docs/Doxyfile
+    @echo "C++ API docs: {{ cpp_dir }}/docs/build/index.html"
 
 # Build the Python API docs (Sphinx)
 [group("docs")]
 py-docs:
     cd {{ py_dir }} && uv run sphinx-build -W --keep-going -b html docs docs/build
+    @echo "Python API docs: {{ py_dir }}/docs/build/index.html"
 
 # Build the C++ package zip for other CMake projects, and check it works
 [group("packages")]
@@ -212,6 +218,7 @@ cpp-package:
 py-package:
     rm -rf {{ py_dir }}/dist
     cd {{ py_dir }} && uv build --wheel --no-build-isolation --python .venv/bin/python
+    @echo "Python package: $(ls {{ py_dir }}/dist/*.whl)"
 
 # Also deletes files your global git ignore file matches.
 [doc("Delete everything .gitignore lists (then run `just install`)")]
