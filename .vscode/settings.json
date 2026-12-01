@@ -28,7 +28,6 @@
         }
     },
     "ruff.path": ["${workspaceFolder}/python/.venv/bin/ruff"],
-    "ruff.configuration": "${workspaceFolder}/python/ruff.toml",
     "mypy-type-checker.importStrategy": "fromEnvironment",
     "mypy-type-checker.interpreter": ["${workspaceFolder}/python/.venv/bin/python"],
     "mypy-type-checker.cwd": "${workspaceFolder}/python"
