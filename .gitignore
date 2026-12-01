@@ -9,9 +9,7 @@
 /cpp/build/
 /cpp/coverage/
 /cpp/dist/
-/cpp/docs/html/
-/cpp/docs/xml/
-/cpp/docs/sphinx/
+/cpp/docs/build/
 
 # Python extension, builds, coverage, docs and package
 /python/src/core_lib/_core.*.so

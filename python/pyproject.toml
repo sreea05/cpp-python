@@ -16,7 +16,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "breathe==4.36.0",
     "clang-format==22.1.1",
     "clang-tidy==22.1.8",
     "cmake==4.2.3",
