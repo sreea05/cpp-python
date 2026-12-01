@@ -1,5 +1,4 @@
 add_library(core_lib STATIC
-    src/core_lib.cpp
     src/example.cpp
     src/logger.cpp
 )

@@ -9,4 +9,3 @@ namespace py = pybind11;
 
 void add_example(py::module_& parent);
 void add_logger(py::module_& parent);
-void add_math(py::module_& parent);
