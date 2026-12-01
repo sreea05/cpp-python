@@ -56,7 +56,7 @@ A **template** C++ library exposed to Python via [pybind11](https://github.com/p
 │   │   ├── conf.py
 │   │   ├── index.rst
 │   │   └── api.rst
-│   ├── gcovr_templates/        # Custom gcovr HTML templates (decision coverage)
+│   ├── gcovr/templates/        # Custom gcovr HTML templates (decision coverage)
 │   ├── lib/
 │   │   ├── CMakeLists.txt      # core_lib static library
 │   │   ├── inc/core_lib/

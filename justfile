@@ -36,7 +36,7 @@ cpp-test-coverage: (cpp-test "debug")
     rm -rf {{ cpp_dir }}/coverage/html && mkdir -p {{ cpp_dir }}/coverage/html
     cd {{ cpp_dir }} && "{{ venv_bin }}/gcovr" --root . --filter 'lib/src/' --filter 'lib/inc/' \
         --exclude-unreachable-branches --exclude-throw-branches --decisions \
-        --html-template-dir gcovr_templates \
+        --html-template-dir gcovr/templates \
         --print-summary --html-details coverage/html/index.html --txt \
         --fail-under-line 100 --fail-under-branch 100 --fail-under-decision 100
 
