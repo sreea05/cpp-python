@@ -7,6 +7,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # Just annotate your C++ header with Doxygen comments — the build picks them
 # up automatically.  No RST or other generated files need to be edited.
+# Put every public symbol in a group (docs/groups.dox) with @ingroup.
 # ─────────────────────────────────────────────────────────────────────────────
 
 PROJECT_NAME           = "core_lib"
@@ -15,12 +16,16 @@ PROJECT_NUMBER         =
 OUTPUT_DIRECTORY       = docs
 
 # ── Input ────────────────────────────────────────────────────────────────────
-INPUT                  = lib/inc lib/src
-FILE_PATTERNS          = *.hpp *.cpp
+INPUT                  = lib/inc lib/src docs/groups.dox
+FILE_PATTERNS          = *.hpp *.cpp *.hpp.in
+# version.hpp.in is a C++ header template; fill in its version placeholders.
+EXTENSION_MAPPING      = in=C++
+FILTER_PATTERNS        = *.hpp.in=docs/version_filter.sh
+FILTER_SOURCE_FILES    = YES
 RECURSIVE              = YES
 
 # ── Build options ────────────────────────────────────────────────────────────
-EXTRACT_ALL            = YES
+EXTRACT_ALL            = NO
 EXTRACT_STATIC         = YES
 GENERATE_TODOLIST      = YES
 SORT_MEMBER_DOCS       = YES
@@ -70,6 +75,7 @@ DOT_GRAPH_MAX_NODES    = 50
 WARN_IF_UNDOCUMENTED   = YES
 WARN_IF_DOC_ERROR      = YES
 WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = FAIL_ON_WARNINGS
 
 # ── Excludes ─────────────────────────────────────────────────────────────────
 EXCLUDE_PATTERNS       = */build/* */vcpkg_installed/* */tests/*

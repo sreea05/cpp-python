@@ -14,6 +14,7 @@ namespace core::example
 {
     /**
      * @brief Scales every element of a matrix by a scalar factor.
+     * @ingroup core_functions
      *
      * @param mat   The matrix to scale, as a read-only view (not copied).
      * @param scale The scalar value by which each element of @p mat is multiplied.
