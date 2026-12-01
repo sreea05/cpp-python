@@ -66,3 +66,25 @@ regex = 'project\(core_lib\s+VERSION\s+(?P<value>[0-9]+\.[0-9]+\.[0-9]+)'
 [build-system]
 requires = ["scikit-build-core>=1.1", "pybind11>=3"]
 build-backend = "scikit_build_core.build"
+
+# Portable (manylinux) wheels, built with cibuildwheel. Nothing runs it; how to
+# run it is in the comment above py-package in the justfile.
+[tool.cibuildwheel]
+build = ["cp312-*", "cp313-*", "cp314-*"]
+# Linux only: manylinux x86_64 and aarch64, not musllinux or 32-bit.
+skip = ["*-musllinux_*", "*_i686"]
+build-frontend = "build[uv]"
+# A separate CMake build folder per wheel, not the one `just py-package` uses.
+config-settings = { "build-dir" = "build/cibw/{wheel_tag}" }
+test-requires = ["pytest"]
+# Tests run against the installed wheel, from a temporary folder, so they
+# never import from src/.
+test-sources = ["python/tests"]
+test-command = "pytest python/tests"
+
+[tool.cibuildwheel.linux]
+manylinux-x86_64-image = "manylinux_2_28"
+manylinux-aarch64-image = "manylinux_2_28"
+# Install vcpkg inside the build container, once for all Python versions.
+before-all = "dnf install -y git zip unzip tar && bash {project}/tools/install-vcpkg.sh /opt/vcpkg"
+environment = { VCPKG_ROOT = "/opt/vcpkg" }

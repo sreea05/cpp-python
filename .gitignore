@@ -20,6 +20,7 @@
 /python/.coverage
 /python/docs/_build/
 /python/dist/
+/wheelhouse/
 
 # Tool caches
 __pycache__/
