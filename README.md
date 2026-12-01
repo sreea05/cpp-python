@@ -241,14 +241,14 @@ Output is written to `python/docs/_build/` (git-ignored). Open `python/docs/_bui
 To produce a distributable `.whl` file, the package is built via [scikit-build-core](https://scikit-build-core.readthedocs.io). scikit-build-core invokes CMake internally, pointing at the `cpp/` source tree (configured in `pyproject.toml` via `cmake.source-dir = "../cpp"`), compiles the `_core` extension, and packages everything into a wheel.
 
 ```bash
-just py-build-pkg
+just py-package
 ```
 
 The resulting wheel is written to `python/dist/` and can be installed anywhere with `pip install python/dist/core_lib-*.whl`.
 
-> **Note**: The `--wheel` flag (used internally by `py-build-pkg`) is required because the C++ source tree lives outside `python/` (at `../cpp`). Building a wheel directly from the source tree works because the relative path resolves correctly, whereas an sdist-based build would fail since the sdist doesn't include the `cpp/` directory.
+> **Note**: The `--wheel` flag (used internally by `py-package`) is required because the C++ source tree lives outside `python/` (at `../cpp`). Building a wheel directly from the source tree works because the relative path resolves correctly, whereas an sdist-based build would fail since the sdist doesn't include the `cpp/` directory.
 
-> **Build caching**: `pyproject.toml` sets `build-dir = "build/release"`, so scikit-build-core reuses a persistent build directory. The first `py-build-pkg` runs a full CMake build; subsequent runs are incremental and only recompile changed sources.
+> **Build caching**: `pyproject.toml` sets `build-dir = "build/release"`, so scikit-build-core reuses a persistent build directory. The first `py-package` runs a full CMake build; subsequent runs are incremental and only recompile changed sources.
 
 ## CI/CD
 
@@ -301,7 +301,7 @@ except ValueError as e:
 | `just py-test-integration-release` | Run Python integration tests only (release) |
 | `just py-test-integration-debug` | Run Python integration tests only (debug) |
 | `just py-test-coverage` | Run Python tests with coverage report |
-| `just py-build-pkg` | Build a distributable Python wheel (`.whl`) into `python/dist/` |
+| `just py-package` | Build a distributable Python wheel (`.whl`) into `python/dist/` |
 | `just py-format` | Auto-format Python code and sort imports |
 | `just py-format-check` | Check Python formatting and import order |
 | `just py-lint-fix` | Auto-fix Python lint issues |
