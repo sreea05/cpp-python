@@ -6,6 +6,7 @@ add_executable(unit_tests
 target_link_libraries(unit_tests
     PRIVATE
         core_lib
+        core_warnings
         GTest::gtest
         GTest::gtest_main
 )

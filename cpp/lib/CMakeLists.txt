@@ -1,4 +1,5 @@
 add_library(core_lib STATIC src/core_lib.cpp)
+target_link_libraries(core_lib PRIVATE $<BUILD_INTERFACE:core_warnings>)
 
 configure_file(
     inc/core_lib/version.hpp.in
