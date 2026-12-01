@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # Just annotate your C++ header with Doxygen comments — the build picks them
 # up automatically.  No RST or other generated files need to be edited.
-# Put every public symbol in a group (docs/groups.dox) with @ingroup.
+# See docs/writing-docs.md (repository root) for the conventions.
 # ─────────────────────────────────────────────────────────────────────────────
 
 PROJECT_NAME           = "core_lib"

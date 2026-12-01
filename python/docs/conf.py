@@ -21,7 +21,7 @@ extensions = [
     "sphinx_autodoc_typehints",
 ]
 
-# Docstrings use reST field lists (:param x:).
+# Docstrings use reST field lists (:param x:); see docs/writing-docs.md.
 # Napoleon also accepts Google-style sections.
 napoleon_google_docstring = True
 napoleon_numpy_docstring = False
