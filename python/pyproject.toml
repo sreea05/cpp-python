@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "A C++ library exposed to Python via pybind11"
 readme = "../README.md"
 license = "MIT"
+# python/LICENSE links to ../LICENSE: listed files must be inside python/.
+license-files = ["LICENSE"]
 authors = [
     { name = "sreea05", email = "258596614+sreea05@users.noreply.github.com" }
 ]
