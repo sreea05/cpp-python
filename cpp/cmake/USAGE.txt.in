@@ -1,0 +1,21 @@
+core_lib @PROJECT_VERSION@ for Linux @CMAKE_SYSTEM_PROCESSOR@, built with @CMAKE_CXX_COMPILER_ID@ @CMAKE_CXX_COMPILER_VERSION@ (C++20).
+
+It contains Release and Debug builds; CMake uses the one matching your build
+type (RelWithDebInfo and MinSizeRel use Release).
+
+Your project must provide exactly these versions, which core_lib was
+built against:
+
+    Eigen3 @Eigen3_VERSION@
+    spdlog @spdlog_VERSION@
+    fmt    @fmt_VERSION@
+
+With vcpkg, set "builtin-baseline": "@CORE_VCPKG_BASELINE@" in your
+vcpkg.json and depend on "eigen3" and "spdlog" (fmt comes with spdlog).
+
+Add this folder to CMAKE_PREFIX_PATH, then in your CMakeLists.txt:
+
+    find_package(core_lib CONFIG REQUIRED)
+    target_link_libraries(my_app PRIVATE core_lib::core_lib)
+
+core_lib's licence is LICENSE.

@@ -25,6 +25,7 @@ include(CompilerWarnings)
 
 option(BUILD_TESTING "Build tests" ON)
 option(CORE_BUILD_BINDINGS "Build the _core Python extension module" ON)
+option(CORE_PACKAGE "Configure the C++ package zip (cpack); see cmake/Packaging.cmake" OFF)
 
 if(BUILD_TESTING)
     enable_testing()

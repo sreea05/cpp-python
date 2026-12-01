@@ -5,9 +5,10 @@
 /python/.venv/
 /cpp/vcpkg_installed/
 
-# C++ builds, coverage and docs
+# C++ builds, coverage, docs and package
 /cpp/build/
 /cpp/coverage/
+/cpp/dist/
 /cpp/docs/html/
 /cpp/docs/xml/
 /cpp/docs/sphinx/

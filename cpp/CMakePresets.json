@@ -61,6 +61,22 @@
                 "CMAKE_CXX_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer -fno-sanitize-recover=all -g",
                 "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=thread"
             }
+        },
+        {
+            "name": "package",
+            "displayName": "Package",
+            "description": "Release and Debug builds of the library alone, for the C++ package zip (just cpp-package)",
+            "inherits": "base",
+            "generator": "Ninja Multi-Config",
+            "binaryDir": "${sourceDir}/build/package",
+            "cacheVariables": {
+                "CMAKE_CONFIGURATION_TYPES": "Release;Debug",
+                "BUILD_TESTING": "OFF",
+                "CORE_BUILD_BINDINGS": "OFF",
+                "CORE_WARNINGS_AS_ERRORS": "OFF",
+                "CORE_PACKAGE": "ON",
+                "Python_EXECUTABLE": null
+            }
         }
     ],
     "buildPresets": [
