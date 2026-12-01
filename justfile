@@ -15,7 +15,7 @@ default:
 # Install all dependencies
 install:
     cd {{ py_dir }} && uv sync --locked
-    cd {{ cpp_dir }} && vcpkg install
+    cd {{ cpp_dir }} && vcpkg install --x-feature=tests
 
 # ── Build and test ────────────────────────────────────────────────────────────
 
