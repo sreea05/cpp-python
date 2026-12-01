@@ -22,6 +22,7 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(CompilerWarnings)
 
 option(BUILD_TESTING "Build tests" ON)
+option(CORE_BUILD_BINDINGS "Build the _core Python extension module" ON)
 
 if(BUILD_TESTING)
     enable_testing()
@@ -31,4 +32,6 @@ endif()
 
 # --- Subdirectories ---
 add_subdirectory(lib)
-add_subdirectory(bindings)
+if(CORE_BUILD_BINDINGS)
+    add_subdirectory(bindings)
+endif()
