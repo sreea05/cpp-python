@@ -148,21 +148,21 @@ py-lock-check:
 
 # Format Python code and sort imports (ruff)
 py-format:
-    cd {{ py_dir }} && uv run ruff check --select I --fix src/ tests/ ../tools/
-    cd {{ py_dir }} && uv run ruff format src/ tests/ ../tools/
+    cd {{ py_dir }} && uv run ruff check --select I --fix src/ tests/ ../tools/ ../cpp/gdb/
+    cd {{ py_dir }} && uv run ruff format src/ tests/ ../tools/ ../cpp/gdb/
 
 # Check Python formatting and import order (ruff)
 py-format-check:
-    cd {{ py_dir }} && uv run ruff format --check src/ tests/ ../tools/
-    cd {{ py_dir }} && uv run ruff check --select I src/ tests/ ../tools/
+    cd {{ py_dir }} && uv run ruff format --check src/ tests/ ../tools/ ../cpp/gdb/
+    cd {{ py_dir }} && uv run ruff check --select I src/ tests/ ../tools/ ../cpp/gdb/
 
 # Fix Python lint issues (ruff)
 py-lint-fix:
-    cd {{ py_dir }} && uv run ruff check --fix src/ tests/ ../tools/
+    cd {{ py_dir }} && uv run ruff check --fix src/ tests/ ../tools/ ../cpp/gdb/
 
 # Check Python linting (ruff)
 py-lint-check:
-    cd {{ py_dir }} && uv run ruff check src/ tests/ ../tools/
+    cd {{ py_dir }} && uv run ruff check src/ tests/ ../tools/ ../cpp/gdb/
 
 # Check the Python types (mypy)
 py-type-check:
