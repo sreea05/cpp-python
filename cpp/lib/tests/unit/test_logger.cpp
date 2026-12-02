@@ -128,7 +128,7 @@ TEST_F(logger_test, each_log_method_emits_its_message)
          {&logger::warn, "warn output"},
          {&logger::error, "error output"},
          {&logger::critical, "critical output"},
-         }
+         },
     };
 
     for (const auto& c : cases)

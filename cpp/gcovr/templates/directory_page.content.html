@@ -39,28 +39,28 @@
     </div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 file-list {{row.lines.class}}" data-sort="{{row.lines.sort}}">
       <span>{{row.lines.coverage}}%</span>
-      <span title="Exec / Excl / Total">{{row.lines.exec}} / {{row.lines.excluded}} / {{row.lines.total}}</span>
+      <span title="Exec / Excl / Total">{{row.lines.exec}} / {{row.lines.excluded | default(0)}} / {{row.lines.total}}</span>
     </div>
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 file-list {{row.functions.class}}" data-sort="{{row.functions.sort}}">
       <span>{{row.functions.coverage}}%</span>
-      <span title="Exec / Excl / Total">{{row.functions.exec}} / {{row.functions.excluded}} / {{row.functions.total}}</span>
+      <span title="Exec / Excl / Total">{{row.functions.exec}} / {{row.functions.excluded | default(0)}} / {{row.functions.total}}</span>
     </div>
     {% if SHOW_CONDITION_COVERAGE %}
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 file-list {{row.conditions.class}}" data-sort="{{row.conditions.sort}}">
       <span>{{row.conditions.coverage}}%</span>
-      <span title="Exec / Excl / Total">{{row.conditions.exec}} / {{row.conditions.excluded}} / {{row.conditions.total}}</span>
+      <span title="Exec / Excl / Total">{{row.conditions.exec}} / {{row.conditions.excluded | default(0)}} / {{row.conditions.total}}</span>
     </div>
     {% endif %}
     {% if SHOW_DECISION %}
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 file-list {{row.decisions.class}}" data-sort="{{row.decisions.sort}}">
       <span>{{row.decisions.coverage}}%</span>
-      <span title="Exec / Excl / Total">{{row.decisions.exec}} / {{row.decisions.excluded}} / {{row.decisions.total}}</span>
+      <span title="Exec / Excl / Total">{{row.decisions.exec}} / {{row.decisions.excluded | default(0)}} / {{row.decisions.total}}</span>
     </div>
     {% endif %}
     {% if SHOW_CALLS %}
     <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-2 file-list {{row.calls.class}}" data-sort="{{row.calls.sort}}">
       <span>{{row.calls.coverage}}%</span>
-      <span title="Exec / Excl / Total">{{row.calls.exec}} / {{row.calls.excluded}} / {{row.calls.total}}</span>
+      <span title="Exec / Excl / Total">{{row.calls.exec}} / {{row.calls.excluded | default(0)}} / {{row.calls.total}}</span>
     </div>
     {% endif %}
   </div>

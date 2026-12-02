@@ -50,18 +50,18 @@
       <tr>
         <th scope="row">Lines:</th>
         <td class="{{info.lines.class}}">{{info.lines.coverage}}%</td>
-        <td class="{{info.lines.class}}">{{info.lines.exec}} / {{info.lines.excluded}} / {{info.lines.total}}</td>
+        <td class="{{info.lines.class}}">{{info.lines.exec}} / {{info.lines.excluded | default(0)}} / {{info.lines.total}}</td>
       </tr>
       <tr>
         <th scope="row">Functions:</th>
         <td class="{{info.functions.class}}">{{info.functions.coverage}}%</td>
-        <td class="{{info.functions.class}}">{{info.functions.exec}} / {{info.functions.excluded}} / {{info.functions.total}}</td>
+        <td class="{{info.functions.class}}">{{info.functions.exec}} / {{info.functions.excluded | default(0)}} / {{info.functions.total}}</td>
       </tr>
       {% if SHOW_CONDITION_COVERAGE %}
       <tr>
         <th scope="row">Conditions:</th>
         <td class="{{info.conditions.class}}">{{info.conditions.coverage}}%</td>
-        <td class="{{info.conditions.class}}">{{info.conditions.exec}} / {{info.conditions.excluded}} / {{info.conditions.total}}</td>
+        <td class="{{info.conditions.class}}">{{info.conditions.exec}} / {{info.conditions.excluded | default(0)}} / {{info.conditions.total}}</td>
       </tr>
       {% endif %}
       {% if SHOW_DECISION %}
@@ -75,7 +75,7 @@
       <tr>
         <th scope="row">Calls:</th>
         <td class="{{info.calls.class}}">{{info.calls.coverage}}%</td>
-        <td class="{{info.calls.class}}">{{info.calls.exec}} / {{info.calls.excluded}} / {{info.calls.total}}</td>
+        <td class="{{info.calls.class}}">{{info.calls.exec}} / {{info.calls.excluded | default(0)}} / {{info.calls.total}}</td>
       </tr>
       {% endif %}
     </table>
