@@ -103,7 +103,7 @@ void logger::set_callback(callback cb)
 
 void logger::set_level(const level log_level)
 {
-    auto spdlog_level = [log_level]() -> spdlog::level::level_enum
+    const auto spdlog_level = [log_level]() -> spdlog::level::level_enum
     {
         switch (log_level)
         {
