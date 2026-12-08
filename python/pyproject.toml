@@ -30,10 +30,10 @@ dev = [
     "pybind11-stubgen==3.0.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "ruff==0.17.5",
+    "ruff==0.17.6",
     "scikit-build-core==1.1.2",
     "sphinx==9.1.1",
-    "sphinx-autodoc-typehints==3.17.6",
+    "sphinx-autodoc-typehints==3.17.7",
 ]
 
 [tool.uv]
