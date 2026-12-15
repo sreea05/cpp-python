@@ -20,8 +20,8 @@ dependencies = [
 [dependency-groups]
 dev = [
     "clang-format==23.1.5",
-    "clang-tidy==23.1.4",
-    "cmake==4.4.5",
+    "clang-tidy==23.1.6",
+    "cmake==4.5.1",
     "gcovr==8.8",
     "mypy==2.4.1",
     "ninja==1.13.2",
@@ -30,10 +30,10 @@ dev = [
     "pybind11-stubgen==3.0.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "ruff==0.17.5",
+    "ruff==0.17.6",
     "scikit-build-core==1.1.2",
     "sphinx==9.1.1",
-    "sphinx-autodoc-typehints==3.17.6",
+    "sphinx-autodoc-typehints==3.17.7",
 ]
 
 [tool.uv]
